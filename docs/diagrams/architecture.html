@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskData Local — architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --paper:#f7f3ff; --ink:#171230; --muted:#5a5478; --accent:#c94f12; }
+    body { font-family:'Geist',system-ui,sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1200px; width:100%; min-width:0; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    .eyebrow { font-family:'Geist Mono',ui-monospace,monospace; font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
+    h1 { font-family:'Instrument Serif',serif; font-size:clamp(1.5rem,2.4vw + .75rem,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.15; margin-bottom:1.5rem; }
+    svg { width:100%; min-width:1120px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · AskData Local</p>
+    <h1>Talk to your data — safely, with the SQL shown.</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">AskData Local architecture</title>
+        <desc id="architecture-desc">A browser uploads a CSV to FastAPI, which stores it as a local SQLite database. AskService asks the local LLM gateway for a JSON query plan, passes the SQL through a guard to the read-only database, then returns a table, chart and explanation to the browser.</desc>
+        <defs>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(23,18,48,0.12)"/></pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a5478"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#335cff"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c94f12"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f7f3ff"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.5"/>
+        <rect x="24" y="64" width="1072" height="532" rx="8" fill="rgba(23,18,48,0.02)" stroke="rgba(23,18,48,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="78" width="148" height="14" rx="2" fill="#f7f3ff"/>
+        <text x="46" y="88" fill="#5a5478" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.16em">LOCAL MACHINE</text>
+
+        <!-- arrows -->
+        <line x1="210" y1="200" x2="270" y2="200" stroke="#335cff" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <line x1="480" y1="200" x2="540" y2="200" stroke="#5a5478" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="760" y1="200" x2="820" y2="200" stroke="#c94f12" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <line x1="375" y1="250" x2="375" y2="360" stroke="#5a5478" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="650" y1="250" x2="650" y2="360" stroke="#5a5478" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="760" y1="410" x2="820" y2="410" stroke="#5a5478" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M375,460 V512 Q375,520 383,520 H927 Q935,520 935,512 V460" fill="none" stroke="#5a5478" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- nodes -->
+        <rect x="40" y="150" width="170" height="100" rx="6" fill="#e7e9ff" stroke="#171230" stroke-width="1"/>
+        <text x="125" y="192" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Browser UI</text>
+        <text x="125" y="210" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">upload · ask · chart</text>
+        <text x="125" y="225" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">SQL + result table</text>
+
+        <rect x="270" y="150" width="210" height="100" rx="6" fill="#fffdf8" stroke="#c94f12" stroke-width="1.5"/>
+        <text x="375" y="192" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">FastAPI :8010</text>
+        <text x="375" y="210" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">upload · ask endpoints</text>
+        <text x="375" y="225" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">validates requests</text>
+
+        <rect x="540" y="150" width="220" height="100" rx="6" fill="#e1f8ff" stroke="#171230" stroke-width="1"/>
+        <text x="650" y="192" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">AskService</text>
+        <text x="650" y="210" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">schema prompt → JSON plan</text>
+        <text x="650" y="225" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">one repair · explain · history</text>
+
+        <rect x="820" y="150" width="230" height="100" rx="6" fill="#e7e9ff" stroke="#171230" stroke-width="1"/>
+        <text x="935" y="192" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Local LLM Gateway</text>
+        <text x="935" y="210" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">OpenAI-compatible · :8000</text>
+        <text x="935" y="225" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">Qwen2.5 14B on Radeon GPU</text>
+
+        <rect x="270" y="360" width="210" height="100" rx="6" fill="#fff1d6" stroke="#171230" stroke-width="1"/>
+        <text x="375" y="402" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">Dataset Store</text>
+        <text x="375" y="420" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">CSV inference → tables</text>
+        <text x="375" y="435" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">schema · samples · metadata</text>
+
+        <rect x="540" y="360" width="220" height="100" rx="6" fill="#e8ffd0" stroke="#171230" stroke-width="1"/>
+        <text x="650" y="402" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">SQL Guard</text>
+        <text x="650" y="420" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">sqlglot · single SELECT only</text>
+        <text x="650" y="435" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">authorizer · timeout · row cap</text>
+
+        <rect x="820" y="360" width="230" height="100" rx="6" fill="#ffe0ef" stroke="#171230" stroke-width="1"/>
+        <text x="935" y="402" fill="#171230" font-size="14" font-weight="600" font-family="'Geist',sans-serif" text-anchor="middle">SQLite · read-only</text>
+        <text x="935" y="420" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">mode=ro {database}</text>
+        <text x="935" y="435" fill="#5a5478" font-size="9" font-family="'Geist Mono',monospace" text-anchor="middle">data only · no writes</text>
+
+        <!-- legend -->
+        <line x1="40" y1="620" x2="1080" y2="620" stroke="rgba(23,18,48,0.14)" stroke-width="0.8"/>
+        <line x1="48" y1="645" x2="80" y2="645" stroke="#335cff" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <text x="90" y="648" fill="#5a5478" font-size="9" font-family="'Geist',sans-serif">HTTP from browser</text>
+        <line x1="244" y1="645" x2="276" y2="645" stroke="#c94f12" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="286" y="648" fill="#5a5478" font-size="9" font-family="'Geist',sans-serif">model call</text>
+        <line x1="376" y1="645" x2="408" y2="645" stroke="#5a5478" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="418" y="648" fill="#5a5478" font-size="9" font-family="'Geist',sans-serif">control / data path</text>
+        <line x1="568" y1="645" x2="600" y2="645" stroke="#5a5478" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="610" y="648" fill="#5a5478" font-size="9" font-family="'Geist',sans-serif">CSV import path</text>
+        <text x="1080" y="648" fill="#5a5478" font-size="8" font-family="'Geist Mono',monospace" text-anchor="end" letter-spacing="0.06em">ASKDATA LOCAL · LOCALHOST</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

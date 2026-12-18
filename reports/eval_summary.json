@@ -1,0 +1,14 @@
+{
+  "dataset": "sample_data/retail_sales.csv",
+  "questions": 12,
+  "correct": 12,
+  "execution_accuracy": 1.0,
+  "answered": 12,
+  "errors": 0,
+  "avg_latency_ms": 24828.241666666665,
+  "median_latency_ms": 23937.5,
+  "wall_seconds": 298.0,
+  "model": "auto",
+  "gateway": "http://127.0.0.1:8000/v1",
+  "grading": "compare executed result rows to gold SQL rows (column aliases ignored; numeric tolerance 0.02)"
+}
