@@ -152,3 +152,10 @@ def test_upload_json_dataset_endpoint(settings):
         response = client.post("/api/datasets", files={"file": ("scores.json", payload, "application/json")})
         assert response.status_code == 200
         assert response.json()["dataset"]["row_count"] == 2
+
+
+def test_ui_exposes_export_and_saved_analysis_controls(settings):
+    with TestClient(create_app(settings)) as client:
+        html = client.get("/").text
+        for marker in ("Export CSV", "Download PNG", "Copy answer", "Saved analyses", "askdata.saved.v1", "/api/chat", ".pdf"):
+            assert marker in html

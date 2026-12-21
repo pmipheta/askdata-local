@@ -33,6 +33,16 @@ Most "chat with CSV" demos let a model write arbitrary Python and hope for the b
 
 The UI uses bright editorial colours (lavender paper, cobalt sidebar, yellow hero, orange/pink/lime accents), large Bricolage Grotesque headings and hand-drawn-style canvas charts.
 
+## One-command start
+
+From askdata-local (with the sibling llm-inference-gateway and a Python 3.11+ venv installed):
+
+```powershell
+.\start.ps1
+```
+
+The script starts the 14B Gateway if needed, starts AskData on port 8010, builds the optional Docker sandbox image on first use, waits for health, prints both URLs and opens the browser. Use `-NoBrowser` in automation or headless sessions. AskData answers now include Copy answer, Save analysis (local browser history of up to 8 analyses), Export CSV and Download PNG for charts.
+
 ## Architecture
 
 ![AskData Local architecture](docs/diagrams/architecture.png)
@@ -151,7 +161,7 @@ A fixed 12-question evaluation on the sample retail dataset compares the execute
 
 ## Tests and CI
 
-**181 tests** are collected: 174 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV/TSV/JSON/JSONL/XLSX type inference and upload failures, PDF document extraction, general chat without a dataset, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
+**182 tests** are collected: 175 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV/TSV/JSON/JSONL/XLSX type inference and upload failures, PDF document extraction, general chat without a dataset, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -185,7 +195,7 @@ src/askdata/
   main.py          FastAPI app
   cli.py           command line workflow
   static/          browser UI
-tests/             181 tests (174 pass, 7 Docker integration auto-skipped without image)
+tests/             182 tests (175 pass, 7 Docker integration auto-skipped without image)
 evals/             12 gold questions
 reports/           live model evaluation results
 scripts/           sample generator and evaluation runner
