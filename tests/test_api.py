@@ -39,7 +39,7 @@ def test_health_and_demo_endpoints(settings):
         assert health["model"] == "auto"
         demo = client.get("/api/demo").json()
         assert demo["sample_dataset"] == "retail_sales.csv"
-        assert len(demo["sample_questions"]) == 5
+        assert len(demo["sample_questions"]) == 7
 
 
 def test_sample_upload_and_dataset_lookup(settings):
@@ -50,7 +50,7 @@ def test_sample_upload_and_dataset_lookup(settings):
         dataset = payload["dataset"]
         assert dataset["row_count"] == 192
         assert len(payload["preview"]["rows"]) == 5
-        assert len(payload["sample_questions"]) == 5
+        assert len(payload["sample_questions"]) == 7
         looked_up = client.get("/api/datasets/" + dataset["id"]).json()
         assert looked_up["dataset"]["id"] == dataset["id"]
 
@@ -101,3 +101,27 @@ def test_ask_and_lookup_missing_dataset_return_404(settings):
         assert client.get("/api/datasets/" + "a" * 32).status_code == 404
         response = client.post("/api/datasets/" + "a" * 32 + "/ask", json={"question": "Show revenue"})
         assert response.status_code == 404
+
+
+def test_ask_endpoint_includes_grounded_route_fields(settings):
+    fake = ApiFakeLLM()
+    with TestClient(create_app(settings, llm=fake)) as client:
+        dataset = client.post("/api/datasets/sample").json()["dataset"]
+        data = client.post("/api/datasets/" + dataset["id"] + "/ask", json={"question": "Show revenue by region."}).json()
+        assert data["route"] == "sql"
+        assert data["route_confidence"] >= 0.90
+        assert data["sources"] == [] and data["code"] is None and data["sandbox"] is None
+        assert fake.calls == 2
+
+
+def test_ask_endpoint_clarify_does_not_call_model(settings):
+    fake = ApiFakeLLM()
+    with TestClient(create_app(settings, llm=fake)) as client:
+        dataset = client.post("/api/datasets/sample").json()["dataset"]
+        response = client.post("/api/datasets/" + dataset["id"] + "/ask", json={"question": "What do you think about this?"})
+        assert response.status_code == 200
+        data = response.json()
+        assert data["route"] == "clarify"
+        assert data["result"]["rows"] == []
+        assert "specific" in data["answer"].lower()
+        assert fake.calls == 0

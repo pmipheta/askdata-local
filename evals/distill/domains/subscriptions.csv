@@ -1,0 +1,121 @@
+subscription_id,signup_date,plan,region,customer_segment,monthly_fee,seats,churned
+S-3000,2024-01-01,Starter,North,Small Business,19,25,Yes
+S-3001,2024-02-02,Growth,West,Enterprise,59,13,No
+S-3002,2024-03-03,Scale,East,Consumer,199,21,No
+S-3003,2024-04-04,Starter,South,Small Business,19,16,No
+S-3004,2024-05-05,Growth,North,Enterprise,59,14,No
+S-3005,2024-06-06,Scale,West,Consumer,199,7,No
+S-3006,2024-01-07,Starter,East,Small Business,19,7,No
+S-3007,2024-02-08,Growth,South,Enterprise,59,22,No
+S-3008,2024-03-09,Scale,North,Consumer,199,13,No
+S-3009,2024-04-10,Starter,West,Small Business,19,2,Yes
+S-3010,2024-05-11,Growth,East,Enterprise,59,14,No
+S-3011,2024-06-12,Scale,South,Consumer,199,15,No
+S-3012,2024-01-13,Starter,North,Small Business,19,15,No
+S-3013,2024-02-14,Growth,West,Enterprise,59,2,No
+S-3014,2024-03-15,Scale,East,Consumer,199,17,No
+S-3015,2024-04-16,Starter,South,Small Business,19,11,No
+S-3016,2024-05-17,Growth,North,Enterprise,59,7,No
+S-3017,2024-06-18,Scale,West,Consumer,199,8,No
+S-3018,2024-01-19,Starter,East,Small Business,19,16,Yes
+S-3019,2024-02-20,Growth,South,Enterprise,59,21,No
+S-3020,2024-03-21,Scale,North,Consumer,199,20,No
+S-3021,2024-04-22,Starter,West,Small Business,19,25,No
+S-3022,2024-05-23,Growth,East,Enterprise,59,21,No
+S-3023,2024-06-24,Scale,South,Consumer,199,17,No
+S-3024,2024-01-25,Starter,North,Small Business,19,7,No
+S-3025,2024-02-26,Growth,West,Enterprise,59,13,No
+S-3026,2024-03-27,Scale,East,Consumer,199,11,No
+S-3027,2024-04-01,Starter,South,Small Business,19,16,Yes
+S-3028,2024-05-02,Growth,North,Enterprise,59,5,No
+S-3029,2024-06-03,Scale,West,Consumer,199,14,No
+S-3030,2024-01-04,Starter,East,Small Business,19,15,No
+S-3031,2024-02-05,Growth,South,Enterprise,59,24,No
+S-3032,2024-03-06,Scale,North,Consumer,199,23,No
+S-3033,2024-04-07,Starter,West,Small Business,19,23,No
+S-3034,2024-05-08,Growth,East,Enterprise,59,22,No
+S-3035,2024-06-09,Scale,South,Consumer,199,2,No
+S-3036,2024-01-10,Starter,North,Small Business,19,17,Yes
+S-3037,2024-02-11,Growth,West,Enterprise,59,8,No
+S-3038,2024-03-12,Scale,East,Consumer,199,25,No
+S-3039,2024-04-13,Starter,South,Small Business,19,9,No
+S-3040,2024-05-14,Growth,North,Enterprise,59,15,No
+S-3041,2024-06-15,Scale,West,Consumer,199,16,No
+S-3042,2024-01-16,Starter,East,Small Business,19,16,No
+S-3043,2024-02-17,Growth,South,Enterprise,59,9,No
+S-3044,2024-03-18,Scale,North,Consumer,199,2,No
+S-3045,2024-04-19,Starter,West,Small Business,19,6,Yes
+S-3046,2024-05-20,Growth,East,Enterprise,59,21,No
+S-3047,2024-06-21,Scale,South,Consumer,199,25,No
+S-3048,2024-01-22,Starter,North,Small Business,19,4,No
+S-3049,2024-02-23,Growth,West,Enterprise,59,2,No
+S-3050,2024-03-24,Scale,East,Consumer,199,13,No
+S-3051,2024-04-25,Starter,South,Small Business,19,9,No
+S-3052,2024-05-26,Growth,North,Enterprise,59,1,No
+S-3053,2024-06-27,Scale,West,Consumer,199,6,No
+S-3054,2024-01-01,Starter,East,Small Business,19,7,Yes
+S-3055,2024-02-02,Growth,South,Enterprise,59,7,No
+S-3056,2024-03-03,Scale,North,Consumer,199,4,No
+S-3057,2024-04-04,Starter,West,Small Business,19,12,No
+S-3058,2024-05-05,Growth,East,Enterprise,59,5,No
+S-3059,2024-06-06,Scale,South,Consumer,199,8,No
+S-3060,2024-01-07,Starter,North,Small Business,19,23,No
+S-3061,2024-02-08,Growth,West,Enterprise,59,21,No
+S-3062,2024-03-09,Scale,East,Consumer,199,7,No
+S-3063,2024-04-10,Starter,South,Small Business,19,14,Yes
+S-3064,2024-05-11,Growth,North,Enterprise,59,8,No
+S-3065,2024-06-12,Scale,West,Consumer,199,10,No
+S-3066,2024-01-13,Starter,East,Small Business,19,21,No
+S-3067,2024-02-14,Growth,South,Enterprise,59,12,No
+S-3068,2024-03-15,Scale,North,Consumer,199,7,No
+S-3069,2024-04-16,Starter,West,Small Business,19,10,No
+S-3070,2024-05-17,Growth,East,Enterprise,59,10,No
+S-3071,2024-06-18,Scale,South,Consumer,199,11,No
+S-3072,2024-01-19,Starter,North,Small Business,19,15,Yes
+S-3073,2024-02-20,Growth,West,Enterprise,59,25,No
+S-3074,2024-03-21,Scale,East,Consumer,199,8,No
+S-3075,2024-04-22,Starter,South,Small Business,19,12,No
+S-3076,2024-05-23,Growth,North,Enterprise,59,25,No
+S-3077,2024-06-24,Scale,West,Consumer,199,2,No
+S-3078,2024-01-25,Starter,East,Small Business,19,20,No
+S-3079,2024-02-26,Growth,South,Enterprise,59,7,No
+S-3080,2024-03-27,Scale,North,Consumer,199,13,No
+S-3081,2024-04-01,Starter,West,Small Business,19,13,Yes
+S-3082,2024-05-02,Growth,East,Enterprise,59,17,No
+S-3083,2024-06-03,Scale,South,Consumer,199,25,No
+S-3084,2024-01-04,Starter,North,Small Business,19,19,No
+S-3085,2024-02-05,Growth,West,Enterprise,59,12,No
+S-3086,2024-03-06,Scale,East,Consumer,199,12,No
+S-3087,2024-04-07,Starter,South,Small Business,19,14,No
+S-3088,2024-05-08,Growth,North,Enterprise,59,6,No
+S-3089,2024-06-09,Scale,West,Consumer,199,8,No
+S-3090,2024-01-10,Starter,East,Small Business,19,18,Yes
+S-3091,2024-02-11,Growth,South,Enterprise,59,12,No
+S-3092,2024-03-12,Scale,North,Consumer,199,12,No
+S-3093,2024-04-13,Starter,West,Small Business,19,4,No
+S-3094,2024-05-14,Growth,East,Enterprise,59,7,No
+S-3095,2024-06-15,Scale,South,Consumer,199,19,No
+S-3096,2024-01-16,Starter,North,Small Business,19,11,No
+S-3097,2024-02-17,Growth,West,Enterprise,59,1,No
+S-3098,2024-03-18,Scale,East,Consumer,199,3,No
+S-3099,2024-04-19,Starter,South,Small Business,19,22,Yes
+S-3100,2024-05-20,Growth,North,Enterprise,59,17,No
+S-3101,2024-06-21,Scale,West,Consumer,199,13,No
+S-3102,2024-01-22,Starter,East,Small Business,19,19,No
+S-3103,2024-02-23,Growth,South,Enterprise,59,11,No
+S-3104,2024-03-24,Scale,North,Consumer,199,4,No
+S-3105,2024-04-25,Starter,West,Small Business,19,10,No
+S-3106,2024-05-26,Growth,East,Enterprise,59,24,No
+S-3107,2024-06-27,Scale,South,Consumer,199,6,No
+S-3108,2024-01-01,Starter,North,Small Business,19,9,Yes
+S-3109,2024-02-02,Growth,West,Enterprise,59,20,No
+S-3110,2024-03-03,Scale,East,Consumer,199,22,No
+S-3111,2024-04-04,Starter,South,Small Business,19,16,No
+S-3112,2024-05-05,Growth,North,Enterprise,59,23,No
+S-3113,2024-06-06,Scale,West,Consumer,199,10,No
+S-3114,2024-01-07,Starter,East,Small Business,19,21,No
+S-3115,2024-02-08,Growth,South,Enterprise,59,21,No
+S-3116,2024-03-09,Scale,North,Consumer,199,5,No
+S-3117,2024-04-10,Starter,West,Small Business,19,18,Yes
+S-3118,2024-05-11,Growth,East,Enterprise,59,6,No
+S-3119,2024-06-12,Scale,South,Consumer,199,22,No

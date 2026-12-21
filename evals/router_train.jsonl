@@ -1,0 +1,128 @@
+{"id": "train-sql-001", "text": "What is the total revenue by region?", "label": "sql", "template_family": "sql_train_1", "split": "train"}
+{"id": "train-sql-002", "text": "What is the total units by category?", "label": "sql", "template_family": "sql_train_1", "split": "train"}
+{"id": "train-sql-003", "text": "What is the total order_value by customer_segment?", "label": "sql", "template_family": "sql_train_1", "split": "train"}
+{"id": "train-sql-004", "text": "What is the total discount_amount by channel?", "label": "sql", "template_family": "sql_train_1", "split": "train"}
+{"id": "train-sql-005", "text": "Which channel has the highest discount_amount?", "label": "sql", "template_family": "sql_train_2", "split": "train"}
+{"id": "train-sql-006", "text": "Which region has the highest shipping_cost?", "label": "sql", "template_family": "sql_train_2", "split": "train"}
+{"id": "train-sql-007", "text": "Which category has the highest revenue?", "label": "sql", "template_family": "sql_train_2", "split": "train"}
+{"id": "train-sql-008", "text": "Which customer_segment has the highest units?", "label": "sql", "template_family": "sql_train_2", "split": "train"}
+{"id": "train-sql-009", "text": "Show the top 1 products by units.", "label": "sql", "template_family": "sql_train_3", "split": "train"}
+{"id": "train-sql-010", "text": "Show the top 0 tickets by order_value.", "label": "sql", "template_family": "sql_train_3", "split": "train"}
+{"id": "train-sql-011", "text": "Show the top 1 orders by discount_amount.", "label": "sql", "template_family": "sql_train_3", "split": "train"}
+{"id": "train-sql-012", "text": "Show the top 0 customers by shipping_cost.", "label": "sql", "template_family": "sql_train_3", "split": "train"}
+{"id": "train-sql-013", "text": "How many customers are there for each category?", "label": "sql", "template_family": "sql_train_4", "split": "train"}
+{"id": "train-sql-014", "text": "How many products are there for each customer_segment?", "label": "sql", "template_family": "sql_train_4", "split": "train"}
+{"id": "train-sql-015", "text": "How many tickets are there for each channel?", "label": "sql", "template_family": "sql_train_4", "split": "train"}
+{"id": "train-sql-016", "text": "How many orders are there for each region?", "label": "sql", "template_family": "sql_train_4", "split": "train"}
+{"id": "train-sql-017", "text": "What was the average order_value in March 2024?", "label": "sql", "template_family": "sql_train_5", "split": "train"}
+{"id": "train-sql-018", "text": "What was the average discount_amount in last month?", "label": "sql", "template_family": "sql_train_5", "split": "train"}
+{"id": "train-sql-019", "text": "What was the average shipping_cost in 2024?", "label": "sql", "template_family": "sql_train_5", "split": "train"}
+{"id": "train-sql-020", "text": "What was the average revenue in Q1?", "label": "sql", "template_family": "sql_train_5", "split": "train"}
+{"id": "train-sql-021", "text": "Compare revenue across channel.", "label": "sql", "template_family": "sql_train_6", "split": "train"}
+{"id": "train-sql-022", "text": "Compare units across region.", "label": "sql", "template_family": "sql_train_6", "split": "train"}
+{"id": "train-sql-023", "text": "Compare order_value across category.", "label": "sql", "template_family": "sql_train_6", "split": "train"}
+{"id": "train-sql-024", "text": "Compare discount_amount across customer_segment.", "label": "sql", "template_family": "sql_train_6", "split": "train"}
+{"id": "train-sql-025", "text": "Show monthly discount_amount over time.", "label": "sql", "template_family": "sql_train_7", "split": "train"}
+{"id": "train-sql-026", "text": "Show monthly shipping_cost over time.", "label": "sql", "template_family": "sql_train_7", "split": "train"}
+{"id": "train-sql-027", "text": "Show monthly revenue over time.", "label": "sql", "template_family": "sql_train_7", "split": "train"}
+{"id": "train-sql-028", "text": "Show monthly units over time.", "label": "sql", "template_family": "sql_train_7", "split": "train"}
+{"id": "train-sql-029", "text": "What percentage of units comes from each category?", "label": "sql", "template_family": "sql_train_8", "split": "train"}
+{"id": "train-sql-030", "text": "What percentage of order_value comes from each customer_segment?", "label": "sql", "template_family": "sql_train_8", "split": "train"}
+{"id": "train-sql-031", "text": "What percentage of discount_amount comes from each channel?", "label": "sql", "template_family": "sql_train_8", "split": "train"}
+{"id": "train-sql-032", "text": "What percentage of shipping_cost comes from each region?", "label": "sql", "template_family": "sql_train_8", "split": "train"}
+{"id": "train-docs-033", "text": "According to the glossary, what does net revenue mean?", "label": "docs", "template_family": "docs_train_1", "split": "train"}
+{"id": "train-docs-034", "text": "According to the glossary, what does active customer mean?", "label": "docs", "template_family": "docs_train_1", "split": "train"}
+{"id": "train-docs-035", "text": "According to the glossary, what does fulfilled order mean?", "label": "docs", "template_family": "docs_train_1", "split": "train"}
+{"id": "train-docs-036", "text": "According to the glossary, what does gross margin mean?", "label": "docs", "template_family": "docs_train_1", "split": "train"}
+{"id": "train-docs-037", "text": "How is gross margin defined in the data dictionary?", "label": "docs", "template_family": "docs_train_2", "split": "train"}
+{"id": "train-docs-038", "text": "How is conversion rate defined in the data dictionary?", "label": "docs", "template_family": "docs_train_2", "split": "train"}
+{"id": "train-docs-039", "text": "How is net sales defined in the data dictionary?", "label": "docs", "template_family": "docs_train_2", "split": "train"}
+{"id": "train-docs-040", "text": "How is revenue defined in the data dictionary?", "label": "docs", "template_family": "docs_train_2", "split": "train"}
+{"id": "train-docs-041", "text": "Which business rule applies to late delivery?", "label": "docs", "template_family": "docs_train_3", "split": "train"}
+{"id": "train-docs-042", "text": "Which business rule applies to duplicate order?", "label": "docs", "template_family": "docs_train_3", "split": "train"}
+{"id": "train-docs-043", "text": "Which business rule applies to subscription cancellation?", "label": "docs", "template_family": "docs_train_3", "split": "train"}
+{"id": "train-docs-044", "text": "Which business rule applies to chargeback?", "label": "docs", "template_family": "docs_train_3", "split": "train"}
+{"id": "train-docs-045", "text": "Where is the churn policy documented?", "label": "docs", "template_family": "docs_train_4", "split": "train"}
+{"id": "train-docs-046", "text": "Where is the net revenue policy documented?", "label": "docs", "template_family": "docs_train_4", "split": "train"}
+{"id": "train-docs-047", "text": "Where is the active customer policy documented?", "label": "docs", "template_family": "docs_train_4", "split": "train"}
+{"id": "train-docs-048", "text": "Where is the fulfilled order policy documented?", "label": "docs", "template_family": "docs_train_4", "split": "train"}
+{"id": "train-docs-049", "text": "Does the handbook allow counting a returned item?", "label": "docs", "template_family": "docs_train_5", "split": "train"}
+{"id": "train-docs-050", "text": "Does the handbook allow recording a discount?", "label": "docs", "template_family": "docs_train_5", "split": "train"}
+{"id": "train-docs-051", "text": "Does the handbook allow deleting inactive customers?", "label": "docs", "template_family": "docs_train_5", "split": "train"}
+{"id": "train-docs-052", "text": "Does the handbook allow refunding an order?", "label": "docs", "template_family": "docs_train_5", "split": "train"}
+{"id": "train-docs-053", "text": "What counts as gross margin according to the definitions?", "label": "docs", "template_family": "docs_train_6", "split": "train"}
+{"id": "train-docs-054", "text": "What counts as conversion rate according to the definitions?", "label": "docs", "template_family": "docs_train_6", "split": "train"}
+{"id": "train-docs-055", "text": "What counts as net sales according to the definitions?", "label": "docs", "template_family": "docs_train_6", "split": "train"}
+{"id": "train-docs-056", "text": "What counts as revenue according to the definitions?", "label": "docs", "template_family": "docs_train_6", "split": "train"}
+{"id": "train-docs-057", "text": "Explain the methodology for calculating revenue.", "label": "docs", "template_family": "docs_train_7", "split": "train"}
+{"id": "train-docs-058", "text": "Explain the methodology for calculating average order value.", "label": "docs", "template_family": "docs_train_7", "split": "train"}
+{"id": "train-docs-059", "text": "Explain the methodology for calculating monthly growth.", "label": "docs", "template_family": "docs_train_7", "split": "train"}
+{"id": "train-docs-060", "text": "Explain the methodology for calculating gross margin.", "label": "docs", "template_family": "docs_train_7", "split": "train"}
+{"id": "train-docs-061", "text": "What does the documentation say about active customer?", "label": "docs", "template_family": "docs_train_8", "split": "train"}
+{"id": "train-docs-062", "text": "What does the documentation say about fulfilled order?", "label": "docs", "template_family": "docs_train_8", "split": "train"}
+{"id": "train-docs-063", "text": "What does the documentation say about gross margin?", "label": "docs", "template_family": "docs_train_8", "split": "train"}
+{"id": "train-docs-064", "text": "What does the documentation say about churn?", "label": "docs", "template_family": "docs_train_8", "split": "train"}
+{"id": "train-code-065", "text": "Use pandas to calculate the correlation between revenue and units.", "label": "code", "template_family": "code_train_1", "split": "train"}
+{"id": "train-code-066", "text": "Use pandas to calculate the correlation between units and discount_amount.", "label": "code", "template_family": "code_train_1", "split": "train"}
+{"id": "train-code-067", "text": "Use pandas to calculate the correlation between order_value and order_value.", "label": "code", "template_family": "code_train_1", "split": "train"}
+{"id": "train-code-068", "text": "Use pandas to calculate the correlation between discount_amount and shipping_cost.", "label": "code", "template_family": "code_train_1", "split": "train"}
+{"id": "train-code-069", "text": "Write Python code to compute the median discount_amount after removing outliers.", "label": "code", "template_family": "code_train_2", "split": "train"}
+{"id": "train-code-070", "text": "Write Python code to compute the median shipping_cost after removing outliers.", "label": "code", "template_family": "code_train_2", "split": "train"}
+{"id": "train-code-071", "text": "Write Python code to compute the median revenue after removing outliers.", "label": "code", "template_family": "code_train_2", "split": "train"}
+{"id": "train-code-072", "text": "Write Python code to compute the median units after removing outliers.", "label": "code", "template_family": "code_train_2", "split": "train"}
+{"id": "train-code-073", "text": "Calculate the interquartile range of units with a custom script.", "label": "code", "template_family": "code_train_3", "split": "train"}
+{"id": "train-code-074", "text": "Calculate the interquartile range of order_value with a custom script.", "label": "code", "template_family": "code_train_3", "split": "train"}
+{"id": "train-code-075", "text": "Calculate the interquartile range of discount_amount with a custom script.", "label": "code", "template_family": "code_train_3", "split": "train"}
+{"id": "train-code-076", "text": "Calculate the interquartile range of shipping_cost with a custom script.", "label": "code", "template_family": "code_train_3", "split": "train"}
+{"id": "train-code-077", "text": "Run a Python analysis of a rolling 30-day average of shipping_cost.", "label": "code", "template_family": "code_train_4", "split": "train"}
+{"id": "train-code-078", "text": "Run a Python analysis of a rolling 30-day average of revenue.", "label": "code", "template_family": "code_train_4", "split": "train"}
+{"id": "train-code-079", "text": "Run a Python analysis of a rolling 30-day average of units.", "label": "code", "template_family": "code_train_4", "split": "train"}
+{"id": "train-code-080", "text": "Run a Python analysis of a rolling 30-day average of order_value.", "label": "code", "template_family": "code_train_4", "split": "train"}
+{"id": "train-code-081", "text": "Use numpy to find the standard deviation of order_value.", "label": "code", "template_family": "code_train_5", "split": "train"}
+{"id": "train-code-082", "text": "Use numpy to find the standard deviation of discount_amount.", "label": "code", "template_family": "code_train_5", "split": "train"}
+{"id": "train-code-083", "text": "Use numpy to find the standard deviation of shipping_cost.", "label": "code", "template_family": "code_train_5", "split": "train"}
+{"id": "train-code-084", "text": "Use numpy to find the standard deviation of revenue.", "label": "code", "template_family": "code_train_5", "split": "train"}
+{"id": "train-code-085", "text": "Write a script to flag anomalies in revenue with the IQR method.", "label": "code", "template_family": "code_train_6", "split": "train"}
+{"id": "train-code-086", "text": "Write a script to flag anomalies in units with the IQR method.", "label": "code", "template_family": "code_train_6", "split": "train"}
+{"id": "train-code-087", "text": "Write a script to flag anomalies in order_value with the IQR method.", "label": "code", "template_family": "code_train_6", "split": "train"}
+{"id": "train-code-088", "text": "Write a script to flag anomalies in discount_amount with the IQR method.", "label": "code", "template_family": "code_train_6", "split": "train"}
+{"id": "train-code-089", "text": "Use pandas to calculate a weighted average of discount_amount.", "label": "code", "template_family": "code_train_7", "split": "train"}
+{"id": "train-code-090", "text": "Use pandas to calculate a weighted average of shipping_cost.", "label": "code", "template_family": "code_train_7", "split": "train"}
+{"id": "train-code-091", "text": "Use pandas to calculate a weighted average of revenue.", "label": "code", "template_family": "code_train_7", "split": "train"}
+{"id": "train-code-092", "text": "Use pandas to calculate a weighted average of units.", "label": "code", "template_family": "code_train_7", "split": "train"}
+{"id": "train-code-093", "text": "Run code to compute the skewness of units.", "label": "code", "template_family": "code_train_8", "split": "train"}
+{"id": "train-code-094", "text": "Run code to compute the skewness of order_value.", "label": "code", "template_family": "code_train_8", "split": "train"}
+{"id": "train-code-095", "text": "Run code to compute the skewness of discount_amount.", "label": "code", "template_family": "code_train_8", "split": "train"}
+{"id": "train-code-096", "text": "Run code to compute the skewness of shipping_cost.", "label": "code", "template_family": "code_train_8", "split": "train"}
+{"id": "train-clarify-097", "text": "Analyze this for me.", "label": "clarify", "template_family": "clarify_train_1", "split": "train"}
+{"id": "train-clarify-098", "text": "Analyze the data for me.", "label": "clarify", "template_family": "clarify_train_1", "split": "train"}
+{"id": "train-clarify-099", "text": "Analyze the numbers for me.", "label": "clarify", "template_family": "clarify_train_1", "split": "train"}
+{"id": "train-clarify-100", "text": "Analyze this dataset for me.", "label": "clarify", "template_family": "clarify_train_1", "split": "train"}
+{"id": "train-clarify-101", "text": "What do you think about this dataset?", "label": "clarify", "template_family": "clarify_train_2", "split": "train"}
+{"id": "train-clarify-102", "text": "What do you think about this?", "label": "clarify", "template_family": "clarify_train_2", "split": "train"}
+{"id": "train-clarify-103", "text": "What do you think about the data?", "label": "clarify", "template_family": "clarify_train_2", "split": "train"}
+{"id": "train-clarify-104", "text": "What do you think about the numbers?", "label": "clarify", "template_family": "clarify_train_2", "split": "train"}
+{"id": "train-clarify-105", "text": "Tell me something interesting about the numbers.", "label": "clarify", "template_family": "clarify_train_3", "split": "train"}
+{"id": "train-clarify-106", "text": "Tell me something interesting about this dataset.", "label": "clarify", "template_family": "clarify_train_3", "split": "train"}
+{"id": "train-clarify-107", "text": "Tell me something interesting about this.", "label": "clarify", "template_family": "clarify_train_3", "split": "train"}
+{"id": "train-clarify-108", "text": "Tell me something interesting about the data.", "label": "clarify", "template_family": "clarify_train_3", "split": "train"}
+{"id": "train-clarify-109", "text": "Is the data good or bad?", "label": "clarify", "template_family": "clarify_train_4", "split": "train"}
+{"id": "train-clarify-110", "text": "Is the numbers good or bad?", "label": "clarify", "template_family": "clarify_train_4", "split": "train"}
+{"id": "train-clarify-111", "text": "Is this dataset good or bad?", "label": "clarify", "template_family": "clarify_train_4", "split": "train"}
+{"id": "train-clarify-112", "text": "Is this good or bad?", "label": "clarify", "template_family": "clarify_train_4", "split": "train"}
+{"id": "train-clarify-113", "text": "Why is this like this?", "label": "clarify", "template_family": "clarify_train_5", "split": "train"}
+{"id": "train-clarify-114", "text": "Why is the data like this?", "label": "clarify", "template_family": "clarify_train_5", "split": "train"}
+{"id": "train-clarify-115", "text": "Why is the numbers like this?", "label": "clarify", "template_family": "clarify_train_5", "split": "train"}
+{"id": "train-clarify-116", "text": "Why is this dataset like this?", "label": "clarify", "template_family": "clarify_train_5", "split": "train"}
+{"id": "train-clarify-117", "text": "Show me insights about this dataset.", "label": "clarify", "template_family": "clarify_train_6", "split": "train"}
+{"id": "train-clarify-118", "text": "Show me insights about this.", "label": "clarify", "template_family": "clarify_train_6", "split": "train"}
+{"id": "train-clarify-119", "text": "Show me insights about the data.", "label": "clarify", "template_family": "clarify_train_6", "split": "train"}
+{"id": "train-clarify-120", "text": "Show me insights about the numbers.", "label": "clarify", "template_family": "clarify_train_6", "split": "train"}
+{"id": "train-clarify-121", "text": "What should I do about the numbers?", "label": "clarify", "template_family": "clarify_train_7", "split": "train"}
+{"id": "train-clarify-122", "text": "What should I do about this dataset?", "label": "clarify", "template_family": "clarify_train_7", "split": "train"}
+{"id": "train-clarify-123", "text": "What should I do about this?", "label": "clarify", "template_family": "clarify_train_7", "split": "train"}
+{"id": "train-clarify-124", "text": "What should I do about the data?", "label": "clarify", "template_family": "clarify_train_7", "split": "train"}
+{"id": "train-clarify-125", "text": "Can you help me with the data?", "label": "clarify", "template_family": "clarify_train_8", "split": "train"}
+{"id": "train-clarify-126", "text": "Can you help me with the numbers?", "label": "clarify", "template_family": "clarify_train_8", "split": "train"}
+{"id": "train-clarify-127", "text": "Can you help me with this dataset?", "label": "clarify", "template_family": "clarify_train_8", "split": "train"}
+{"id": "train-clarify-128", "text": "Can you help me with this?", "label": "clarify", "template_family": "clarify_train_8", "split": "train"}

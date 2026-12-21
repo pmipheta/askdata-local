@@ -1,0 +1,34 @@
+{"id": "rag-01", "question": "How long do customers have to ask for their money back?", "expected_doc_id": "refund_policy", "answerable": true}
+{"id": "rag-02", "question": "When does an order arrive with the fastest delivery option?", "expected_doc_id": "shipping_policy", "answerable": true}
+{"id": "rag-03", "question": "How many months are manufacturing defects covered?", "expected_doc_id": "warranty", "answerable": true}
+{"id": "rag-04", "question": "Do you sell my personal information to advertisers?", "expected_doc_id": "privacy_policy", "answerable": true}
+{"id": "rag-05", "question": "How long are support tickets stored?", "expected_doc_id": "data_retention", "answerable": true}
+{"id": "rag-06", "question": "When is revenue recognised?", "expected_doc_id": "revenue_recognition", "answerable": true}
+{"id": "rag-07", "question": "How many employees must a company have to be Enterprise?", "expected_doc_id": "customer_segments", "answerable": true}
+{"id": "rag-08", "question": "How does billing work for a monthly subscription?", "expected_doc_id": "subscription_billing", "answerable": true}
+{"id": "rag-09", "question": "Can I use a promo code together with clearance items?", "expected_doc_id": "promotions", "answerable": true}
+{"id": "rag-10", "question": "How much is 500 loyalty points worth?", "expected_doc_id": "loyalty", "answerable": true}
+{"id": "rag-11", "question": "What is the deadline for returning faulty stock to a supplier?", "expected_doc_id": "supplier_returns", "answerable": true}
+{"id": "rag-12", "question": "What is the maximum speed for a forklift in the warehouse?", "expected_doc_id": "warehouse_safety", "answerable": true}
+{"id": "rag-13", "question": "When are invoices due?", "expected_doc_id": "invoice_terms", "answerable": true}
+{"id": "rag-14", "question": "What response time is promised for a critical Enterprise outage?", "expected_doc_id": "enterprise_support", "answerable": true}
+{"id": "rag-15", "question": "What dates are included in Q2?", "expected_doc_id": "quarter_definitions", "answerable": true}
+{"id": "rag-16", "question": "Is the retail_sales sample real data?", "expected_doc_id": "sample_data_limitations", "answerable": true}
+{"id": "rag-17", "question": "I want my money back, how many days do I have?", "expected_doc_id": "refund_policy", "answerable": true}
+{"id": "rag-18", "question": "What is the duration of the guarantee on defective products?", "expected_doc_id": "warranty", "answerable": true}
+{"id": "rag-19", "question": "What happens to the personal details you collect?", "expected_doc_id": "privacy_policy", "answerable": true}
+{"id": "rag-20", "question": "How quickly does express delivery arrive?", "expected_doc_id": "shipping_policy", "answerable": true}
+{"id": "rag-21", "question": "When are revenues booked?", "expected_doc_id": "revenue_recognition", "answerable": true}
+{"id": "rag-22", "question": "How many reward points do I need for a $5 discount?", "expected_doc_id": "loyalty", "answerable": true}
+{"id": "rag-23", "question": "What safety equipment is required near forklifts?", "expected_doc_id": "warehouse_safety", "answerable": true}
+{"id": "rag-24", "question": "What late payment charge applies to an overdue invoice?", "expected_doc_id": "invoice_terms", "answerable": true}
+{"id": "rag-25", "question": "What support is included for top-tier business customers?", "expected_doc_id": "enterprise_support", "answerable": true}
+{"id": "rag-26", "question": "How long is the data kept in the support system?", "expected_doc_id": "data_retention", "answerable": true}
+{"id": "rag-27", "question": "Which months are in the first quarter?", "expected_doc_id": "quarter_definitions", "answerable": true}
+{"id": "rag-28", "question": "How large must a business be to count as Enterprise?", "expected_doc_id": "customer_segments", "answerable": true}
+{"id": "rag-29", "question": "Can a discount coupon stack with clearance items?", "expected_doc_id": "promotions", "answerable": true}
+{"id": "rag-30", "question": "Are the sample sales values suitable for real accounting?", "expected_doc_id": "sample_data_limitations", "answerable": true}
+{"id": "rag-31", "question": "What is the CEO's home address?", "expected_doc_id": null, "answerable": false}
+{"id": "rag-32", "question": "How many employees work in the London office?", "expected_doc_id": null, "answerable": false}
+{"id": "rag-33", "question": "What is the company stock ticker symbol?", "expected_doc_id": null, "answerable": false}
+{"id": "rag-34", "question": "When will the next product launch happen?", "expected_doc_id": null, "answerable": false}

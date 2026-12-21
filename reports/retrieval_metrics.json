@@ -1,0 +1,1589 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "documents": 16,
+  "questions_total": 34,
+  "answerable_questions": 30,
+  "unanswerable_questions": 4,
+  "warmup_hybrid_ms": 25.5,
+  "results": {
+    "bm25": {
+      "n_answerable": 30,
+      "recall@5": 0.9333,
+      "mrr": 0.8833,
+      "top1_accuracy": 0.8333,
+      "median_latency_ms": 0.45
+    },
+    "dense": {
+      "n_answerable": 30,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "top1_accuracy": 1.0,
+      "median_latency_ms": 13.4
+    },
+    "hybrid": {
+      "n_answerable": 30,
+      "recall@5": 1.0,
+      "mrr": 0.95,
+      "top1_accuracy": 0.9,
+      "median_latency_ms": 14.02
+    }
+  },
+  "delta_hybrid_minus_bm25": {
+    "recall@5": 0.0667,
+    "mrr": 0.0667
+  },
+  "retrieval_gates": {
+    "recall_not_below_bm25": true,
+    "recall_or_mrr_improves": true,
+    "median_hybrid_latency_le_500ms": true
+  },
+  "retrieval_gate_passed": true,
+  "citation_answer_gates": {
+    "expected_citation_support>=0.95": true,
+    "invalid_citations==0": true,
+    "unanswerable_refusal>=0.90": true
+  },
+  "promotion_gate_passed": true,
+  "default_retriever": "hybrid",
+  "details": {
+    "bm25": {
+      "n_answerable": 30,
+      "recall@5": 0.9333,
+      "mrr": 0.8833,
+      "top1_accuracy": 0.8333,
+      "median_latency_ms": 0.45,
+      "details": [
+        {
+          "id": "rag-01",
+          "question": "How long do customers have to ask for their money back?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "privacy_policy",
+            "customer_segments"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.66
+        },
+        {
+          "id": "rag-02",
+          "question": "When does an order arrive with the fastest delivery option?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "revenue_recognition",
+            "promotions",
+            "refund_policy",
+            "warranty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "id": "rag-03",
+          "question": "How many months are manufacturing defects covered?",
+          "expected": "warranty",
+          "returned_docs": [
+            "warranty",
+            "loyalty",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "id": "rag-04",
+          "question": "Do you sell my personal information to advertisers?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "customer_segments"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "rag-05",
+          "question": "How long are support tickets stored?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.44
+        },
+        {
+          "id": "rag-06",
+          "question": "When is revenue recognised?",
+          "expected": "revenue_recognition",
+          "returned_docs": [
+            "revenue_recognition",
+            "sample_data_limitations"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.4
+        },
+        {
+          "id": "rag-07",
+          "question": "How many employees must a company have to be Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "supplier_returns",
+            "data_retention",
+            "warehouse_safety"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "id": "rag-08",
+          "question": "How does billing work for a monthly subscription?",
+          "expected": "subscription_billing",
+          "returned_docs": [
+            "subscription_billing"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "id": "rag-09",
+          "question": "Can I use a promo code together with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions",
+            "customer_segments",
+            "warehouse_safety"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.48
+        },
+        {
+          "id": "rag-10",
+          "question": "How much is 500 loyalty points worth?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.45
+        },
+        {
+          "id": "rag-11",
+          "question": "What is the deadline for returning faulty stock to a supplier?",
+          "expected": "supplier_returns",
+          "returned_docs": [
+            "supplier_returns",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.45
+        },
+        {
+          "id": "rag-12",
+          "question": "What is the maximum speed for a forklift in the warehouse?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.43
+        },
+        {
+          "id": "rag-13",
+          "question": "When are invoices due?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.4
+        },
+        {
+          "id": "rag-14",
+          "question": "What response time is promised for a critical Enterprise outage?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "enterprise_support",
+            "customer_segments"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.45
+        },
+        {
+          "id": "rag-15",
+          "question": "What dates are included in Q2?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "warranty",
+            "quarter_definitions"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 0.42
+        },
+        {
+          "id": "rag-16",
+          "question": "Is the retail_sales sample real data?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "quarter_definitions",
+            "privacy_policy",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.44
+        },
+        {
+          "id": "rag-17",
+          "question": "I want my money back, how many days do I have?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "invoice_terms",
+            "shipping_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "id": "rag-18",
+          "question": "What is the duration of the guarantee on defective products?",
+          "expected": "warranty",
+          "returned_docs": [
+            "refund_policy"
+          ],
+          "rank": null,
+          "hit@5": false,
+          "rr": 0.0,
+          "latency_ms": 0.43
+        },
+        {
+          "id": "rag-19",
+          "question": "What happens to the personal details you collect?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "customer_segments"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.43
+        },
+        {
+          "id": "rag-20",
+          "question": "How quickly does express delivery arrive?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "promotions",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.44
+        },
+        {
+          "id": "rag-21",
+          "question": "When are revenues booked?",
+          "expected": "revenue_recognition",
+          "returned_docs": [],
+          "rank": null,
+          "hit@5": false,
+          "rr": 0.0,
+          "latency_ms": 0.39
+        },
+        {
+          "id": "rag-22",
+          "question": "How many reward points do I need for a $5 discount?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty",
+            "promotions",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.47
+        },
+        {
+          "id": "rag-23",
+          "question": "What safety equipment is required near forklifts?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.45
+        },
+        {
+          "id": "rag-24",
+          "question": "What late payment charge applies to an overdue invoice?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms",
+            "refund_policy",
+            "subscription_billing",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "id": "rag-25",
+          "question": "What support is included for top-tier business customers?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "warranty",
+            "shipping_policy",
+            "data_retention"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "rag-26",
+          "question": "How long is the data kept in the support system?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support",
+            "sample_data_limitations",
+            "privacy_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "rag-27",
+          "question": "Which months are in the first quarter?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "subscription_billing",
+            "quarter_definitions",
+            "warranty",
+            "loyalty",
+            "data_retention"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 0.41
+        },
+        {
+          "id": "rag-28",
+          "question": "How large must a business be to count as Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "shipping_policy",
+            "supplier_returns",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "rag-29",
+          "question": "Can a discount coupon stack with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.43
+        },
+        {
+          "id": "rag-30",
+          "question": "Are the sample sales values suitable for real accounting?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "rag-31",
+          "question": "What is the CEO's home address?",
+          "expected": null,
+          "returned_docs": [],
+          "latency_ms": 0.41
+        },
+        {
+          "id": "rag-32",
+          "question": "How many employees work in the London office?",
+          "expected": null,
+          "returned_docs": [
+            "customer_segments"
+          ],
+          "latency_ms": 0.44
+        },
+        {
+          "id": "rag-33",
+          "question": "What is the company stock ticker symbol?",
+          "expected": null,
+          "returned_docs": [
+            "supplier_returns"
+          ],
+          "latency_ms": 0.42
+        },
+        {
+          "id": "rag-34",
+          "question": "When will the next product launch happen?",
+          "expected": null,
+          "returned_docs": [
+            "warranty",
+            "subscription_billing",
+            "shipping_policy"
+          ],
+          "latency_ms": 0.42
+        }
+      ]
+    },
+    "dense": {
+      "n_answerable": 30,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "top1_accuracy": 1.0,
+      "median_latency_ms": 13.4,
+      "details": [
+        {
+          "id": "rag-01",
+          "question": "How long do customers have to ask for their money back?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "invoice_terms",
+            "data_retention",
+            "warranty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.66
+        },
+        {
+          "id": "rag-02",
+          "question": "When does an order arrive with the fastest delivery option?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "refund_policy",
+            "revenue_recognition",
+            "promotions",
+            "subscription_billing"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.64
+        },
+        {
+          "id": "rag-03",
+          "question": "How many months are manufacturing defects covered?",
+          "expected": "warranty",
+          "returned_docs": [
+            "warranty",
+            "supplier_returns",
+            "quarter_definitions",
+            "data_retention",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.48
+        },
+        {
+          "id": "rag-04",
+          "question": "Do you sell my personal information to advertisers?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "sample_data_limitations",
+            "revenue_recognition",
+            "data_retention",
+            "loyalty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.0
+        },
+        {
+          "id": "rag-05",
+          "question": "How long are support tickets stored?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support",
+            "refund_policy",
+            "loyalty",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.44
+        },
+        {
+          "id": "rag-06",
+          "question": "When is revenue recognised?",
+          "expected": "revenue_recognition",
+          "returned_docs": [
+            "revenue_recognition",
+            "data_retention",
+            "invoice_terms",
+            "sample_data_limitations",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.91
+        },
+        {
+          "id": "rag-07",
+          "question": "How many employees must a company have to be Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "warehouse_safety",
+            "supplier_returns",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.37
+        },
+        {
+          "id": "rag-08",
+          "question": "How does billing work for a monthly subscription?",
+          "expected": "subscription_billing",
+          "returned_docs": [
+            "subscription_billing",
+            "invoice_terms",
+            "loyalty",
+            "enterprise_support",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.66
+        },
+        {
+          "id": "rag-09",
+          "question": "Can I use a promo code together with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions",
+            "loyalty",
+            "revenue_recognition",
+            "privacy_policy",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.9
+        },
+        {
+          "id": "rag-10",
+          "question": "How much is 500 loyalty points worth?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty",
+            "data_retention",
+            "invoice_terms",
+            "subscription_billing",
+            "sample_data_limitations"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.99
+        },
+        {
+          "id": "rag-11",
+          "question": "What is the deadline for returning faulty stock to a supplier?",
+          "expected": "supplier_returns",
+          "returned_docs": [
+            "supplier_returns",
+            "refund_policy",
+            "warranty",
+            "enterprise_support",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.23
+        },
+        {
+          "id": "rag-12",
+          "question": "What is the maximum speed for a forklift in the warehouse?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety",
+            "shipping_policy",
+            "supplier_returns",
+            "invoice_terms",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.44
+        },
+        {
+          "id": "rag-13",
+          "question": "When are invoices due?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms",
+            "subscription_billing",
+            "data_retention",
+            "revenue_recognition",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.56
+        },
+        {
+          "id": "rag-14",
+          "question": "What response time is promised for a critical Enterprise outage?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "enterprise_support",
+            "supplier_returns",
+            "refund_policy",
+            "shipping_policy",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.04
+        },
+        {
+          "id": "rag-15",
+          "question": "What dates are included in Q2?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "quarter_definitions",
+            "subscription_billing",
+            "invoice_terms",
+            "supplier_returns",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.33
+        },
+        {
+          "id": "rag-16",
+          "question": "Is the retail_sales sample real data?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "privacy_policy",
+            "quarter_definitions",
+            "customer_segments"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.71
+        },
+        {
+          "id": "rag-17",
+          "question": "I want my money back, how many days do I have?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "data_retention",
+            "loyalty",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.79
+        },
+        {
+          "id": "rag-18",
+          "question": "What is the duration of the guarantee on defective products?",
+          "expected": "warranty",
+          "returned_docs": [
+            "warranty",
+            "supplier_returns",
+            "refund_policy",
+            "data_retention",
+            "shipping_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.74
+        },
+        {
+          "id": "rag-19",
+          "question": "What happens to the personal details you collect?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "data_retention",
+            "loyalty",
+            "refund_policy",
+            "revenue_recognition"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.79
+        },
+        {
+          "id": "rag-20",
+          "question": "How quickly does express delivery arrive?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "refund_policy",
+            "supplier_returns",
+            "warranty",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.76
+        },
+        {
+          "id": "rag-21",
+          "question": "When are revenues booked?",
+          "expected": "revenue_recognition",
+          "returned_docs": [
+            "revenue_recognition",
+            "data_retention",
+            "sample_data_limitations",
+            "invoice_terms",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 12.56
+        },
+        {
+          "id": "rag-22",
+          "question": "How many reward points do I need for a $5 discount?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty",
+            "promotions",
+            "revenue_recognition",
+            "invoice_terms",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.85
+        },
+        {
+          "id": "rag-23",
+          "question": "What safety equipment is required near forklifts?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety",
+            "supplier_returns",
+            "warranty",
+            "promotions",
+            "sample_data_limitations"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.23
+        },
+        {
+          "id": "rag-24",
+          "question": "What late payment charge applies to an overdue invoice?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms",
+            "data_retention",
+            "subscription_billing",
+            "revenue_recognition",
+            "loyalty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.65
+        },
+        {
+          "id": "rag-25",
+          "question": "What support is included for top-tier business customers?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "enterprise_support",
+            "customer_segments",
+            "invoice_terms",
+            "revenue_recognition",
+            "promotions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.33
+        },
+        {
+          "id": "rag-26",
+          "question": "How long is the data kept in the support system?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support",
+            "refund_policy",
+            "supplier_returns",
+            "warranty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.17
+        },
+        {
+          "id": "rag-27",
+          "question": "Which months are in the first quarter?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "quarter_definitions",
+            "subscription_billing",
+            "invoice_terms",
+            "loyalty",
+            "shipping_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.36
+        },
+        {
+          "id": "rag-28",
+          "question": "How large must a business be to count as Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "invoice_terms",
+            "warehouse_safety",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.88
+        },
+        {
+          "id": "rag-29",
+          "question": "Can a discount coupon stack with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions",
+            "loyalty",
+            "revenue_recognition",
+            "sample_data_limitations",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.3
+        },
+        {
+          "id": "rag-30",
+          "question": "Are the sample sales values suitable for real accounting?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "data_retention",
+            "invoice_terms",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.7
+        },
+        {
+          "id": "rag-31",
+          "question": "What is the CEO's home address?",
+          "expected": null,
+          "returned_docs": [
+            "enterprise_support",
+            "privacy_policy",
+            "customer_segments",
+            "shipping_policy",
+            "warehouse_safety"
+          ],
+          "latency_ms": 13.25
+        },
+        {
+          "id": "rag-32",
+          "question": "How many employees work in the London office?",
+          "expected": null,
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "warehouse_safety",
+            "invoice_terms",
+            "data_retention"
+          ],
+          "latency_ms": 13.76
+        },
+        {
+          "id": "rag-33",
+          "question": "What is the company stock ticker symbol?",
+          "expected": null,
+          "returned_docs": [
+            "quarter_definitions",
+            "revenue_recognition",
+            "supplier_returns",
+            "customer_segments",
+            "enterprise_support"
+          ],
+          "latency_ms": 12.86
+        },
+        {
+          "id": "rag-34",
+          "question": "When will the next product launch happen?",
+          "expected": null,
+          "returned_docs": [
+            "warranty",
+            "quarter_definitions",
+            "refund_policy",
+            "shipping_policy",
+            "supplier_returns"
+          ],
+          "latency_ms": 12.7
+        }
+      ]
+    },
+    "hybrid": {
+      "n_answerable": 30,
+      "recall@5": 1.0,
+      "mrr": 0.95,
+      "top1_accuracy": 0.9,
+      "median_latency_ms": 14.02,
+      "details": [
+        {
+          "id": "rag-01",
+          "question": "How long do customers have to ask for their money back?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "privacy_policy",
+            "customer_segments",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.58
+        },
+        {
+          "id": "rag-02",
+          "question": "When does an order arrive with the fastest delivery option?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "revenue_recognition",
+            "refund_policy",
+            "promotions",
+            "warranty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.33
+        },
+        {
+          "id": "rag-03",
+          "question": "How many months are manufacturing defects covered?",
+          "expected": "warranty",
+          "returned_docs": [
+            "warranty",
+            "data_retention",
+            "loyalty",
+            "supplier_returns",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.99
+        },
+        {
+          "id": "rag-04",
+          "question": "Do you sell my personal information to advertisers?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "customer_segments",
+            "sample_data_limitations",
+            "revenue_recognition",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.49
+        },
+        {
+          "id": "rag-05",
+          "question": "How long are support tickets stored?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support",
+            "refund_policy",
+            "loyalty",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.78
+        },
+        {
+          "id": "rag-06",
+          "question": "When is revenue recognised?",
+          "expected": "revenue_recognition",
+          "returned_docs": [
+            "revenue_recognition",
+            "sample_data_limitations",
+            "data_retention",
+            "invoice_terms",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.12
+        },
+        {
+          "id": "rag-07",
+          "question": "How many employees must a company have to be Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "supplier_returns",
+            "warehouse_safety",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 17.08
+        },
+        {
+          "id": "rag-08",
+          "question": "How does billing work for a monthly subscription?",
+          "expected": "subscription_billing",
+          "returned_docs": [
+            "subscription_billing",
+            "invoice_terms",
+            "loyalty",
+            "enterprise_support",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 18.13
+        },
+        {
+          "id": "rag-09",
+          "question": "Can I use a promo code together with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions",
+            "warehouse_safety",
+            "customer_segments",
+            "loyalty",
+            "revenue_recognition"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 19.58
+        },
+        {
+          "id": "rag-10",
+          "question": "How much is 500 loyalty points worth?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty",
+            "data_retention",
+            "invoice_terms",
+            "subscription_billing",
+            "sample_data_limitations"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.43
+        },
+        {
+          "id": "rag-11",
+          "question": "What is the deadline for returning faulty stock to a supplier?",
+          "expected": "supplier_returns",
+          "returned_docs": [
+            "supplier_returns",
+            "refund_policy",
+            "warranty",
+            "enterprise_support",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.21
+        },
+        {
+          "id": "rag-12",
+          "question": "What is the maximum speed for a forklift in the warehouse?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety",
+            "shipping_policy",
+            "supplier_returns",
+            "invoice_terms",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.59
+        },
+        {
+          "id": "rag-13",
+          "question": "When are invoices due?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms",
+            "subscription_billing",
+            "data_retention",
+            "revenue_recognition",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.78
+        },
+        {
+          "id": "rag-14",
+          "question": "What response time is promised for a critical Enterprise outage?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "enterprise_support",
+            "customer_segments",
+            "supplier_returns",
+            "refund_policy",
+            "shipping_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.04
+        },
+        {
+          "id": "rag-15",
+          "question": "What dates are included in Q2?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "quarter_definitions",
+            "warranty",
+            "subscription_billing",
+            "invoice_terms",
+            "supplier_returns"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.62
+        },
+        {
+          "id": "rag-16",
+          "question": "Is the retail_sales sample real data?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "quarter_definitions",
+            "privacy_policy",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.9
+        },
+        {
+          "id": "rag-17",
+          "question": "I want my money back, how many days do I have?",
+          "expected": "refund_policy",
+          "returned_docs": [
+            "refund_policy",
+            "supplier_returns",
+            "invoice_terms",
+            "shipping_policy",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.51
+        },
+        {
+          "id": "rag-18",
+          "question": "What is the duration of the guarantee on defective products?",
+          "expected": "warranty",
+          "returned_docs": [
+            "refund_policy",
+            "warranty",
+            "supplier_returns",
+            "data_retention",
+            "shipping_policy"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 13.79
+        },
+        {
+          "id": "rag-19",
+          "question": "What happens to the personal details you collect?",
+          "expected": "privacy_policy",
+          "returned_docs": [
+            "privacy_policy",
+            "customer_segments",
+            "data_retention",
+            "loyalty",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.09
+        },
+        {
+          "id": "rag-20",
+          "question": "How quickly does express delivery arrive?",
+          "expected": "shipping_policy",
+          "returned_docs": [
+            "shipping_policy",
+            "refund_policy",
+            "promotions",
+            "supplier_returns",
+            "warranty"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.77
+        },
+        {
+          "id": "rag-21",
+          "question": "When are revenues booked?",
+          "expected": "revenue_recognition",
+          "returned_docs": [
+            "revenue_recognition",
+            "data_retention",
+            "sample_data_limitations",
+            "invoice_terms",
+            "quarter_definitions"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.36
+        },
+        {
+          "id": "rag-22",
+          "question": "How many reward points do I need for a $5 discount?",
+          "expected": "loyalty",
+          "returned_docs": [
+            "loyalty",
+            "promotions",
+            "invoice_terms",
+            "revenue_recognition",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.4
+        },
+        {
+          "id": "rag-23",
+          "question": "What safety equipment is required near forklifts?",
+          "expected": "warehouse_safety",
+          "returned_docs": [
+            "warehouse_safety",
+            "supplier_returns",
+            "warranty",
+            "promotions",
+            "sample_data_limitations"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.64
+        },
+        {
+          "id": "rag-24",
+          "question": "What late payment charge applies to an overdue invoice?",
+          "expected": "invoice_terms",
+          "returned_docs": [
+            "invoice_terms",
+            "data_retention",
+            "subscription_billing",
+            "refund_policy",
+            "revenue_recognition"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.21
+        },
+        {
+          "id": "rag-25",
+          "question": "What support is included for top-tier business customers?",
+          "expected": "enterprise_support",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "invoice_terms",
+            "data_retention",
+            "warranty"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 14.06
+        },
+        {
+          "id": "rag-26",
+          "question": "How long is the data kept in the support system?",
+          "expected": "data_retention",
+          "returned_docs": [
+            "data_retention",
+            "enterprise_support",
+            "sample_data_limitations",
+            "privacy_policy",
+            "refund_policy"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.55
+        },
+        {
+          "id": "rag-27",
+          "question": "Which months are in the first quarter?",
+          "expected": "quarter_definitions",
+          "returned_docs": [
+            "subscription_billing",
+            "quarter_definitions",
+            "loyalty",
+            "warranty",
+            "data_retention"
+          ],
+          "rank": 2,
+          "hit@5": true,
+          "rr": 0.5,
+          "latency_ms": 13.95
+        },
+        {
+          "id": "rag-28",
+          "question": "How large must a business be to count as Enterprise?",
+          "expected": "customer_segments",
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "invoice_terms",
+            "supplier_returns",
+            "warehouse_safety"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.32
+        },
+        {
+          "id": "rag-29",
+          "question": "Can a discount coupon stack with clearance items?",
+          "expected": "promotions",
+          "returned_docs": [
+            "promotions",
+            "loyalty",
+            "revenue_recognition",
+            "sample_data_limitations",
+            "data_retention"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 13.74
+        },
+        {
+          "id": "rag-30",
+          "question": "Are the sample sales values suitable for real accounting?",
+          "expected": "sample_data_limitations",
+          "returned_docs": [
+            "sample_data_limitations",
+            "revenue_recognition",
+            "quarter_definitions",
+            "data_retention",
+            "invoice_terms"
+          ],
+          "rank": 1,
+          "hit@5": true,
+          "rr": 1.0,
+          "latency_ms": 14.66
+        },
+        {
+          "id": "rag-31",
+          "question": "What is the CEO's home address?",
+          "expected": null,
+          "returned_docs": [
+            "enterprise_support",
+            "privacy_policy",
+            "customer_segments",
+            "shipping_policy",
+            "warehouse_safety"
+          ],
+          "latency_ms": 13.52
+        },
+        {
+          "id": "rag-32",
+          "question": "How many employees work in the London office?",
+          "expected": null,
+          "returned_docs": [
+            "customer_segments",
+            "enterprise_support",
+            "warehouse_safety",
+            "invoice_terms",
+            "data_retention"
+          ],
+          "latency_ms": 13.75
+        },
+        {
+          "id": "rag-33",
+          "question": "What is the company stock ticker symbol?",
+          "expected": null,
+          "returned_docs": [
+            "supplier_returns",
+            "quarter_definitions",
+            "revenue_recognition",
+            "customer_segments",
+            "enterprise_support"
+          ],
+          "latency_ms": 14.01
+        },
+        {
+          "id": "rag-34",
+          "question": "When will the next product launch happen?",
+          "expected": null,
+          "returned_docs": [
+            "warranty",
+            "shipping_policy",
+            "subscription_billing",
+            "quarter_definitions",
+            "refund_policy"
+          ],
+          "latency_ms": 15.46
+        }
+      ]
+    }
+  }
+}

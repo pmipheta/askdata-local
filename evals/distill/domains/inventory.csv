@@ -1,0 +1,121 @@
+sku,snapshot_date,warehouse,category,units_on_hand,unit_cost,reorder_point,units_sold
+SKU-4000,2024-01-15,North,Electronics,16,41.4,34,12
+SKU-4001,2024-02-15,East,Furniture,289,101.87,43,73
+SKU-4002,2024-03-15,South,Office Supplies,264,9.05,30,53
+SKU-4003,2024-04-15,North,Electronics,242,53.77,21,33
+SKU-4004,2024-05-15,East,Furniture,270,85.76,14,77
+SKU-4005,2024-06-15,South,Office Supplies,62,8.03,27,64
+SKU-4006,2024-01-15,North,Electronics,148,56.79,62,36
+SKU-4007,2024-02-15,East,Furniture,19,73.17,53,20
+SKU-4008,2024-03-15,South,Office Supplies,80,6.33,47,102
+SKU-4009,2024-04-15,North,Electronics,55,51.79,77,84
+SKU-4010,2024-05-15,East,Furniture,128,85.02,41,103
+SKU-4011,2024-06-15,South,Office Supplies,10,8.69,45,104
+SKU-4012,2024-01-15,North,Electronics,65,53.71,55,10
+SKU-4013,2024-02-15,East,Furniture,252,70.74,80,18
+SKU-4014,2024-03-15,South,Office Supplies,62,8.54,32,63
+SKU-4015,2024-04-15,North,Electronics,47,40.11,58,5
+SKU-4016,2024-05-15,East,Furniture,165,101.88,40,120
+SKU-4017,2024-06-15,South,Office Supplies,84,8.97,19,91
+SKU-4018,2024-01-15,North,Electronics,220,36.05,51,18
+SKU-4019,2024-02-15,East,Furniture,86,74.06,13,80
+SKU-4020,2024-03-15,South,Office Supplies,263,7.81,43,69
+SKU-4021,2024-04-15,North,Electronics,14,37.42,42,25
+SKU-4022,2024-05-15,East,Furniture,257,91.55,33,87
+SKU-4023,2024-06-15,South,Office Supplies,192,5.74,74,20
+SKU-4024,2024-01-15,North,Electronics,295,40.15,18,10
+SKU-4025,2024-02-15,East,Furniture,248,80.44,37,67
+SKU-4026,2024-03-15,South,Office Supplies,230,7.95,74,54
+SKU-4027,2024-04-15,North,Electronics,174,36.87,69,54
+SKU-4028,2024-05-15,East,Furniture,13,85.15,47,113
+SKU-4029,2024-06-15,South,Office Supplies,203,7.12,35,59
+SKU-4030,2024-01-15,North,Electronics,258,52.83,50,70
+SKU-4031,2024-02-15,East,Furniture,284,98.74,78,81
+SKU-4032,2024-03-15,South,Office Supplies,43,6.5,29,20
+SKU-4033,2024-04-15,North,Electronics,174,54.96,52,84
+SKU-4034,2024-05-15,East,Furniture,120,103.64,69,103
+SKU-4035,2024-06-15,South,Office Supplies,136,5.75,42,29
+SKU-4036,2024-01-15,North,Electronics,171,58.3,46,66
+SKU-4037,2024-02-15,East,Furniture,79,86.07,51,33
+SKU-4038,2024-03-15,South,Office Supplies,201,7.46,13,20
+SKU-4039,2024-04-15,North,Electronics,10,50.61,20,106
+SKU-4040,2024-05-15,East,Furniture,131,90.15,13,54
+SKU-4041,2024-06-15,South,Office Supplies,199,8.39,34,111
+SKU-4042,2024-01-15,North,Electronics,21,42.78,30,116
+SKU-4043,2024-02-15,East,Furniture,136,98.35,32,52
+SKU-4044,2024-03-15,South,Office Supplies,162,6.03,70,92
+SKU-4045,2024-04-15,North,Electronics,141,47.34,56,94
+SKU-4046,2024-05-15,East,Furniture,89,92.57,64,107
+SKU-4047,2024-06-15,South,Office Supplies,174,7.52,64,10
+SKU-4048,2024-01-15,North,Electronics,10,37.07,40,63
+SKU-4049,2024-02-15,East,Furniture,168,92.22,80,29
+SKU-4050,2024-03-15,South,Office Supplies,230,8.3,19,60
+SKU-4051,2024-04-15,North,Electronics,159,53.22,27,51
+SKU-4052,2024-05-15,East,Furniture,238,82.19,27,116
+SKU-4053,2024-06-15,South,Office Supplies,73,8.01,76,31
+SKU-4054,2024-01-15,North,Electronics,5,51.82,22,64
+SKU-4055,2024-02-15,East,Furniture,91,68.57,24,59
+SKU-4056,2024-03-15,South,Office Supplies,190,7.59,63,44
+SKU-4057,2024-04-15,North,Electronics,2,57.11,25,35
+SKU-4058,2024-05-15,East,Furniture,234,69.07,61,98
+SKU-4059,2024-06-15,South,Office Supplies,200,7.79,50,4
+SKU-4060,2024-01-15,North,Electronics,263,51.0,41,58
+SKU-4061,2024-02-15,East,Furniture,250,77.65,19,80
+SKU-4062,2024-03-15,South,Office Supplies,11,5.84,25,42
+SKU-4063,2024-04-15,North,Electronics,72,38.55,28,87
+SKU-4064,2024-05-15,East,Furniture,110,72.25,20,119
+SKU-4065,2024-06-15,South,Office Supplies,142,6.55,49,55
+SKU-4066,2024-01-15,North,Electronics,216,54.26,33,27
+SKU-4067,2024-02-15,East,Furniture,182,83.33,27,57
+SKU-4068,2024-03-15,South,Office Supplies,206,6.87,55,25
+SKU-4069,2024-04-15,North,Electronics,165,52.23,55,59
+SKU-4070,2024-05-15,East,Furniture,80,99.13,75,83
+SKU-4071,2024-06-15,South,Office Supplies,184,7.96,58,74
+SKU-4072,2024-01-15,North,Electronics,148,36.82,54,120
+SKU-4073,2024-02-15,East,Furniture,137,99.06,78,51
+SKU-4074,2024-03-15,South,Office Supplies,65,7.67,63,3
+SKU-4075,2024-04-15,North,Electronics,243,55.84,26,112
+SKU-4076,2024-05-15,East,Furniture,260,89.38,36,5
+SKU-4077,2024-06-15,South,Office Supplies,169,7.28,23,98
+SKU-4078,2024-01-15,North,Electronics,216,39.1,49,115
+SKU-4079,2024-02-15,East,Furniture,46,93.21,33,78
+SKU-4080,2024-03-15,South,Office Supplies,261,8.83,38,45
+SKU-4081,2024-04-15,North,Electronics,104,52.95,61,14
+SKU-4082,2024-05-15,East,Furniture,87,88.25,75,77
+SKU-4083,2024-06-15,South,Office Supplies,38,6.6,32,74
+SKU-4084,2024-01-15,North,Electronics,235,55.55,37,8
+SKU-4085,2024-02-15,East,Furniture,161,98.31,16,60
+SKU-4086,2024-03-15,South,Office Supplies,132,6.63,29,36
+SKU-4087,2024-04-15,North,Electronics,93,54.18,10,110
+SKU-4088,2024-05-15,East,Furniture,261,81.37,14,43
+SKU-4089,2024-06-15,South,Office Supplies,214,7.15,11,75
+SKU-4090,2024-01-15,North,Electronics,38,54.75,11,113
+SKU-4091,2024-02-15,East,Furniture,252,74.03,20,12
+SKU-4092,2024-03-15,South,Office Supplies,15,6.32,67,105
+SKU-4093,2024-04-15,North,Electronics,95,44.7,36,33
+SKU-4094,2024-05-15,East,Furniture,125,77.43,55,96
+SKU-4095,2024-06-15,South,Office Supplies,215,7.47,38,95
+SKU-4096,2024-01-15,North,Electronics,171,43.77,12,112
+SKU-4097,2024-02-15,East,Furniture,201,100.14,31,85
+SKU-4098,2024-03-15,South,Office Supplies,29,6.66,58,68
+SKU-4099,2024-04-15,North,Electronics,131,42.38,10,46
+SKU-4100,2024-05-15,East,Furniture,238,64.3,20,72
+SKU-4101,2024-06-15,South,Office Supplies,170,8.01,28,74
+SKU-4102,2024-01-15,North,Electronics,135,45.21,78,86
+SKU-4103,2024-02-15,East,Furniture,263,83.63,34,65
+SKU-4104,2024-03-15,South,Office Supplies,151,8.58,70,1
+SKU-4105,2024-04-15,North,Electronics,180,54.48,31,85
+SKU-4106,2024-05-15,East,Furniture,47,95.36,52,108
+SKU-4107,2024-06-15,South,Office Supplies,27,8.43,44,13
+SKU-4108,2024-01-15,North,Electronics,288,42.05,67,109
+SKU-4109,2024-02-15,East,Furniture,36,92.47,77,104
+SKU-4110,2024-03-15,South,Office Supplies,126,6.75,29,3
+SKU-4111,2024-04-15,North,Electronics,6,50.7,21,62
+SKU-4112,2024-05-15,East,Furniture,300,102.66,27,119
+SKU-4113,2024-06-15,South,Office Supplies,151,7.45,59,21
+SKU-4114,2024-01-15,North,Electronics,232,46.24,24,78
+SKU-4115,2024-02-15,East,Furniture,159,78.98,31,13
+SKU-4116,2024-03-15,South,Office Supplies,268,7.23,23,12
+SKU-4117,2024-04-15,North,Electronics,95,56.87,35,61
+SKU-4118,2024-05-15,East,Furniture,30,90.68,64,93
+SKU-4119,2024-06-15,South,Office Supplies,260,6.74,63,39
