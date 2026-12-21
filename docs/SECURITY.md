@@ -36,3 +36,13 @@ The sqlglot check and SQLite authorizer are deliberately redundant. One catches 
 ## Reporting security issues
 
 Please do not open a public issue for a vulnerability. Contact the repository owner privately.
+
+
+## Agentic update — router, Hybrid RAG and Docker sandbox
+
+- Grounded Auto routing uses a local classifier and abstains to clarify for low confidence or unavailable tools. It never falls through to SQL for docs/code predictions.
+- Uploaded docs are untrusted quoted evidence. Prompts explicitly ignore instructions inside document text; answers require valid retrieved chunk IDs and otherwise one repair/refusal.
+- Document IDs/chunk IDs are server-generated; only .md/.markdown/.txt up to max_document_bytes are accepted; document count is capped.
+- Model Python runs only in DockerCodeSandbox: --network none, --read-only, read-only temp CSV mount, tmpfs /tmp, uid/gid 65534, cap-drop ALL, no-new-privileges, CPU/memory/pids/time/output caps. If Docker/image/health is unavailable the code route disables itself; no raw exec/subprocess fallback.
+- Docker socket is never mounted into the sandbox. Containers are removed after run/timeout.
+- The 3B distillation evaluation is offline only; no user question is routed to the student model this cycle.

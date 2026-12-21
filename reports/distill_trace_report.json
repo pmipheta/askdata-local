@@ -1,0 +1,28 @@
+{
+  "teacher_rows": 128,
+  "verified_train_rows": 96,
+  "by_split": {
+    "train": {
+      "n": 96,
+      "verified": 96,
+      "errors": 0
+    },
+    "dev": {
+      "n": 16,
+      "verified": 16,
+      "errors": 0
+    },
+    "test": {
+      "n": 16,
+      "verified": 15,
+      "errors": 0
+    }
+  },
+  "train_test_template_overlap": [],
+  "by_domain": {
+    "retail_sales": 24,
+    "support_tickets": 24,
+    "subscriptions": 24,
+    "inventory": 24
+  }
+}

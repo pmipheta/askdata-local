@@ -4,6 +4,19 @@
 
 Built with FastAPI, SQLite, sqlglot and a local Qwen2.5 model through the sibling LLM Inference Gateway. The browser UI is a colourful, zero-build single page with inline charts and no data leaving your machine when the gateway is local.
 
+## Agentic Data Analyst upgrade (2026-12-21)
+
+AskData now routes questions through **Grounded Auto** and adds two new tools beside safe SQL.
+
+- **Grounded Auto router:** local TF-IDF + logistic regression chooses sql/docs/code/clarify; held-out 92.19% accuracy, macro-F1 0.9201, zero docs/code -> SQL high-risk misroutes; abstains on low confidence or unavailable tools.
+- **Hybrid RAG:** upload .md/.txt docs via the sidebar or /api/datasets/{id}/documents. BM25 + local BAAI/bge-small-en-v1.5 embeddings + reciprocal rank fusion. Retrieval recall@5 100% vs 93.3% BM25; live citations 30/30, invalid citations 0, unanswerable refusal 4/4. Citation audit and honest refusals included.
+- **Docker Code Execution Sandbox:** model-written pandas/numpy analyses run only in an isolated container (no network, read-only rootfs, read-only CSV mount, 512MB/1CPU/64pids/10s limits, output cap). Unavailable Docker => code route abstains to clarify; no raw exec fallback. Build image: docker build -t askdata-sandbox:py312 docker/sandbox.
+- **3B distillation experiment:** 4 synthetic domains, 96 verified 14B teacher traces, Qwen2.5-3B-Instruct LoRA (r=16, 2 epochs, train loss 0.2530). On 16 held-out template questions: base 3B 13/16 (81.25%) -> LoRA 3B 16/16 (100%) with 16/16 format valid and guard pass; 14B reference 15/16. Evaluation-only caveat: tiny synthetic held-out set, slower than base, no traffic routed to the student this cycle.
+- **Reports:** reports/router_metrics.json, reports/retrieval_metrics.json, reports/rag_answer_metrics.json, reports/distill_metrics.json, reports/distill_trace_report.json.
+- Full write-up: [docs/AGENTIC_ANALYST.md](docs/AGENTIC_ANALYST.md).
+
+Requires optional local embeddings: install with pip install -e ".[dev,rag]". Docker Desktop must be running and the sandbox image built for the code route. The UI keeps working if they are unavailable: the route honestly asks for clarification.
+
 ![AskData Local browser UI](docs/screenshots/app.png)
 
 ## Why it is interesting
@@ -46,10 +59,13 @@ Prerequisites: Python 3.11+ and a running OpenAI-compatible LLM gateway. This pr
 cd C:\Users\computer\Documents\deepseek-harness\default-workspace\askdata-local
 
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,rag]"
 
 # Start the sibling model gateway first (strong-only 14B mode)
 powershell -ExecutionPolicy Bypass -File ..\llm-inference-gateway\scripts\start_strong_only_product.ps1
+
+# Optional code route: start Docker Desktop and build the isolated image once
+docker build -t askdata-sandbox:py312 docker/sandbox
 
 # Start AskData Local
 .\.venv\Scripts\python.exe -m uvicorn askdata.main:app --host 127.0.0.1 --port 8010
@@ -134,7 +150,7 @@ A fixed 12-question evaluation on the sample retail dataset compares the execute
 
 ## Tests and CI
 
-**92 tests pass** locally with no GPU or network required. They cover CSV type inference and upload failures, path safety, SQL validation and authorizer bypass attempts, result grading, LLM JSON extraction and client payloads, repair/fallback orchestration, chart normalisation and the FastAPI endpoints.
+**172 tests** are collected: 165 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV type inference and upload failures, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -168,7 +184,7 @@ src/askdata/
   main.py          FastAPI app
   cli.py           command line workflow
   static/          browser UI
-tests/             92 unit/contract tests
+tests/             172 tests (165 pass, 7 Docker integration auto-skipped without image)
 evals/             12 gold questions
 reports/           live model evaluation results
 scripts/           sample generator and evaluation runner

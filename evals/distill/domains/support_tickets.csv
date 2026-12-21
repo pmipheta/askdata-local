@@ -1,0 +1,121 @@
+ticket_id,created_date,priority,team,channel,customer_segment,resolution_hours,satisfaction
+T-2000,2024-01-01,Low,Billing,Email,Small Business,15.96,5
+T-2001,2024-02-02,Normal,Shipping,Phone,Enterprise,14.6,5
+T-2002,2024-03-03,High,Account,Chat,Consumer,3.87,3
+T-2003,2024-04-04,Urgent,Technical,Email,Small Business,2.75,3
+T-2004,2024-05-05,Low,Billing,Phone,Enterprise,21.32,2
+T-2005,2024-06-06,Normal,Shipping,Chat,Consumer,7.24,5
+T-2006,2024-01-07,High,Account,Email,Small Business,5.1,3
+T-2007,2024-02-08,Urgent,Technical,Phone,Enterprise,2.47,4
+T-2008,2024-03-09,Low,Billing,Chat,Consumer,11.06,3
+T-2009,2024-04-10,Normal,Shipping,Email,Small Business,8.14,5
+T-2010,2024-05-11,High,Account,Phone,Enterprise,6.99,3
+T-2011,2024-06-12,Urgent,Technical,Chat,Consumer,1.83,4
+T-2012,2024-01-13,Low,Billing,Email,Small Business,9.8,4
+T-2013,2024-02-14,Normal,Shipping,Phone,Enterprise,5.79,5
+T-2014,2024-03-15,High,Account,Chat,Consumer,4.45,3
+T-2015,2024-04-16,Urgent,Technical,Email,Small Business,1.46,5
+T-2016,2024-05-17,Low,Billing,Phone,Enterprise,20.97,4
+T-2017,2024-06-18,Normal,Shipping,Chat,Consumer,6.67,2
+T-2018,2024-01-19,High,Account,Email,Small Business,6.32,3
+T-2019,2024-02-20,Urgent,Technical,Phone,Enterprise,2.81,2
+T-2020,2024-03-21,Low,Billing,Chat,Consumer,16.13,3
+T-2021,2024-04-22,Normal,Shipping,Email,Small Business,13.5,5
+T-2022,2024-05-23,High,Account,Phone,Enterprise,5.69,1
+T-2023,2024-06-24,Urgent,Technical,Chat,Consumer,1.83,5
+T-2024,2024-01-25,Low,Billing,Email,Small Business,22.58,1
+T-2025,2024-02-26,Normal,Shipping,Phone,Enterprise,12.51,5
+T-2026,2024-03-27,High,Account,Chat,Consumer,7.87,2
+T-2027,2024-04-01,Urgent,Technical,Email,Small Business,3.27,2
+T-2028,2024-05-02,Low,Billing,Phone,Enterprise,19.62,4
+T-2029,2024-06-03,Normal,Shipping,Chat,Consumer,16.1,1
+T-2030,2024-01-04,High,Account,Email,Small Business,8.76,3
+T-2031,2024-02-05,Urgent,Technical,Phone,Enterprise,1.17,5
+T-2032,2024-03-06,Low,Billing,Chat,Consumer,17.83,1
+T-2033,2024-04-07,Normal,Shipping,Email,Small Business,8.01,3
+T-2034,2024-05-08,High,Account,Phone,Enterprise,4.71,3
+T-2035,2024-06-09,Urgent,Technical,Chat,Consumer,2.01,5
+T-2036,2024-01-10,Low,Billing,Email,Small Business,23.13,3
+T-2037,2024-02-11,Normal,Shipping,Phone,Enterprise,7.71,2
+T-2038,2024-03-12,High,Account,Chat,Consumer,3.72,5
+T-2039,2024-04-13,Urgent,Technical,Email,Small Business,2.29,3
+T-2040,2024-05-14,Low,Billing,Phone,Enterprise,11.18,2
+T-2041,2024-06-15,Normal,Shipping,Chat,Consumer,11.17,3
+T-2042,2024-01-16,High,Account,Email,Small Business,2.76,3
+T-2043,2024-02-17,Urgent,Technical,Phone,Enterprise,3.2,4
+T-2044,2024-03-18,Low,Billing,Chat,Consumer,17.88,5
+T-2045,2024-04-19,Normal,Shipping,Email,Small Business,5.73,1
+T-2046,2024-05-20,High,Account,Phone,Enterprise,3.34,1
+T-2047,2024-06-21,Urgent,Technical,Chat,Consumer,2.47,3
+T-2048,2024-01-22,Low,Billing,Email,Small Business,15.84,2
+T-2049,2024-02-23,Normal,Shipping,Phone,Enterprise,7.12,3
+T-2050,2024-03-24,High,Account,Chat,Consumer,4.44,3
+T-2051,2024-04-25,Urgent,Technical,Email,Small Business,1.76,4
+T-2052,2024-05-26,Low,Billing,Phone,Enterprise,22.73,2
+T-2053,2024-06-27,Normal,Shipping,Chat,Consumer,7.26,4
+T-2054,2024-01-01,High,Account,Email,Small Business,4.61,5
+T-2055,2024-02-02,Urgent,Technical,Phone,Enterprise,3.35,4
+T-2056,2024-03-03,Low,Billing,Chat,Consumer,22.47,1
+T-2057,2024-04-04,Normal,Shipping,Email,Small Business,6.78,3
+T-2058,2024-05-05,High,Account,Phone,Enterprise,8.01,4
+T-2059,2024-06-06,Urgent,Technical,Chat,Consumer,3.21,1
+T-2060,2024-01-07,Low,Billing,Email,Small Business,9.45,5
+T-2061,2024-02-08,Normal,Shipping,Phone,Enterprise,12.31,5
+T-2062,2024-03-09,High,Account,Chat,Consumer,6.91,1
+T-2063,2024-04-10,Urgent,Technical,Email,Small Business,2.2,4
+T-2064,2024-05-11,Low,Billing,Phone,Enterprise,8.78,3
+T-2065,2024-06-12,Normal,Shipping,Chat,Consumer,8.47,1
+T-2066,2024-01-13,High,Account,Email,Small Business,8.58,2
+T-2067,2024-02-14,Urgent,Technical,Phone,Enterprise,2.64,2
+T-2068,2024-03-15,Low,Billing,Chat,Consumer,13.74,2
+T-2069,2024-04-16,Normal,Shipping,Email,Small Business,15.29,5
+T-2070,2024-05-17,High,Account,Phone,Enterprise,6.84,5
+T-2071,2024-06-18,Urgent,Technical,Chat,Consumer,2.39,5
+T-2072,2024-01-19,Low,Billing,Email,Small Business,21.37,4
+T-2073,2024-02-20,Normal,Shipping,Phone,Enterprise,13.73,1
+T-2074,2024-03-21,High,Account,Chat,Consumer,5.69,5
+T-2075,2024-04-22,Urgent,Technical,Email,Small Business,3.31,4
+T-2076,2024-05-23,Low,Billing,Phone,Enterprise,19.46,1
+T-2077,2024-06-24,Normal,Shipping,Chat,Consumer,8.63,1
+T-2078,2024-01-25,High,Account,Email,Small Business,4.3,4
+T-2079,2024-02-26,Urgent,Technical,Phone,Enterprise,2.14,3
+T-2080,2024-03-27,Low,Billing,Chat,Consumer,17.72,4
+T-2081,2024-04-01,Normal,Shipping,Email,Small Business,14.36,2
+T-2082,2024-05-02,High,Account,Phone,Enterprise,5.55,4
+T-2083,2024-06-03,Urgent,Technical,Chat,Consumer,2.98,3
+T-2084,2024-01-04,Low,Billing,Email,Small Business,19.62,2
+T-2085,2024-02-05,Normal,Shipping,Phone,Enterprise,8.04,3
+T-2086,2024-03-06,High,Account,Chat,Consumer,4.99,4
+T-2087,2024-04-07,Urgent,Technical,Email,Small Business,1.94,5
+T-2088,2024-05-08,Low,Billing,Phone,Enterprise,14.1,4
+T-2089,2024-06-09,Normal,Shipping,Chat,Consumer,12.68,1
+T-2090,2024-01-10,High,Account,Email,Small Business,5.18,2
+T-2091,2024-02-11,Urgent,Technical,Phone,Enterprise,2.14,1
+T-2092,2024-03-12,Low,Billing,Chat,Consumer,20.24,3
+T-2093,2024-04-13,Normal,Shipping,Email,Small Business,5.35,2
+T-2094,2024-05-14,High,Account,Phone,Enterprise,5.53,1
+T-2095,2024-06-15,Urgent,Technical,Chat,Consumer,2.07,4
+T-2096,2024-01-16,Low,Billing,Email,Small Business,13.02,2
+T-2097,2024-02-17,Normal,Shipping,Phone,Enterprise,11.94,4
+T-2098,2024-03-18,High,Account,Chat,Consumer,3.39,4
+T-2099,2024-04-19,Urgent,Technical,Email,Small Business,1.42,5
+T-2100,2024-05-20,Low,Billing,Phone,Enterprise,8.93,1
+T-2101,2024-06-21,Normal,Shipping,Chat,Consumer,13.0,4
+T-2102,2024-01-22,High,Account,Email,Small Business,6.65,2
+T-2103,2024-02-23,Urgent,Technical,Phone,Enterprise,2.0,2
+T-2104,2024-03-24,Low,Billing,Chat,Consumer,19.78,4
+T-2105,2024-04-25,Normal,Shipping,Email,Small Business,7.3,1
+T-2106,2024-05-26,High,Account,Phone,Enterprise,7.31,4
+T-2107,2024-06-27,Urgent,Technical,Chat,Consumer,1.62,4
+T-2108,2024-01-01,Low,Billing,Email,Small Business,9.72,2
+T-2109,2024-02-02,Normal,Shipping,Phone,Enterprise,14.82,5
+T-2110,2024-03-03,High,Account,Chat,Consumer,6.76,4
+T-2111,2024-04-04,Urgent,Technical,Email,Small Business,3.34,1
+T-2112,2024-05-05,Low,Billing,Phone,Enterprise,14.27,1
+T-2113,2024-06-06,Normal,Shipping,Chat,Consumer,5.43,2
+T-2114,2024-01-07,High,Account,Email,Small Business,6.06,3
+T-2115,2024-02-08,Urgent,Technical,Phone,Enterprise,2.4,2
+T-2116,2024-03-09,Low,Billing,Chat,Consumer,16.62,1
+T-2117,2024-04-10,Normal,Shipping,Email,Small Business,6.75,2
+T-2118,2024-05-11,High,Account,Phone,Enterprise,6.61,2
+T-2119,2024-06-12,Urgent,Technical,Chat,Consumer,3.12,2
