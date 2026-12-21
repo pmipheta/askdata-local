@@ -200,3 +200,15 @@ def test_followup_conversation_id_forwarded_to_sql():
     first = service.ask("a" * 32, "Show revenue by region.")
     second = service.ask("a" * 32, "Only North now.", first["conversation_id"])
     assert sql.calls[-1][2] == first["conversation_id"] and second["conversation_id"] == "conv-sql"
+
+
+def test_existing_sql_conversation_bypasses_router_for_followup():
+    from askdata.service import ConversationStore
+    sql = StubSql()
+    sql.conversations = ConversationStore()
+    sql.conversations.append('conv-existing', {'question': 'Show revenue by region.', 'sql': 'SELECT region FROM data', 'answer': 'North leads.'})
+    router = StubRouter('clarify', 0.624)
+    result = AgentService(sql, router, settings=sql.settings).ask('a' * 32, 'What about 2023?', 'conv-existing')
+    assert result['route'] == 'sql' and result['conversation_id'] == 'conv-existing'
+    assert not router.calls and sql.calls[-1][2] == 'conv-existing'
+    assert 'continuing sql conversation' in result['route_notes'].lower()

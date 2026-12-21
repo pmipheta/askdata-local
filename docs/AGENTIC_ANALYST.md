@@ -23,9 +23,9 @@ Supporting documents (.md/.markdown/.txt) are uploaded per dataset through /api/
 
 Fixed gate passed: hybrid recall +0.0667 and MRR +0.0667 over BM25; latency under 500 ms. Dense alone had higher MRR, but the approved target was Hybrid RAG; all three numbers are reported.
 
-Live cited answers: 34 questions through the strong 14B gateway. 30/30 answerable questions were answered with the expected cited document; 0 invalid citations; 4/4 unanswerable questions were refused; gate passed. Mean answer latency 2652 ms.
+Live cited answers: 34 questions through the strong 14B gateway. 30/30 answerable questions were answered with the expected cited document; 0 invalid citations; 4/4 unanswerable questions were refused; gate passed. Mean answer latency 4250 ms with mandatory evidence quotes.
 
-Answers use JSON with an answer and citations array. Every cited ID must be a retrieved chunk; missing or invalid citations get one repair, otherwise an honest refusal. Chunks are marked untrusted quoted data. Only cited source cards are returned. Evaluation docs and questions are synthetic. A sample glossary auto-loads through /api/datasets/sample?with_docs=true.
+Answers use JSON with an answer, citations array and verbatim evidence quotes. Every cited ID must be a retrieved chunk, and every quote must be an exact span from its cited chunk supporting the claim; missing or invalid citations/quotes get one repair, otherwise an honest refusal. The default retrieval mode follows the persisted promotion gate (hybrid only if the gate passed). Chunks are marked untrusted quoted data. Only cited source cards are returned. Evaluation docs and questions are synthetic. A sample glossary auto-loads through /api/datasets/sample?with_docs=true.
 
 Reports: reports/retrieval_metrics.json, reports/rag_answer_metrics.json. Code: src/askdata/hybrid_rag.py, src/askdata/rag_answer.py.
 

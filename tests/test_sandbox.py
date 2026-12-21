@@ -113,3 +113,29 @@ print(json.dumps({'temp_written': p.read_text()}))
     result = REAL.run(code, "a,b\n1,2\n")
     assert result["ok"] is True and result["parsed"]["temp_written"] == "inside tmpfs"
     assert not (Path("/tmp") / "scratch.txt").exists()
+
+
+def test_remove_container_retries_until_inspect_fails():
+    class Dummy(DockerCodeSandbox):
+        def __init__(self):
+            super().__init__(docker_bin="docker")
+            self.commands = []
+            self.sequence = [1, 0, 0, 1]
+        def _run_docker(self, args, timeout=10.0):
+            self.commands.append(args)
+            code = self.sequence.pop(0) if self.sequence else 1
+            return type("R", (), {"returncode": code, "stdout": "", "stderr": ""})()
+
+    dummy = Dummy()
+    assert dummy._remove_container("askdata-sbx-test") is True
+    assert dummy.commands == [["rm", "-f", "askdata-sbx-test"], ["container", "inspect", "askdata-sbx-test"],
+                              ["rm", "-f", "askdata-sbx-test"], ["container", "inspect", "askdata-sbx-test"]]
+
+
+def test_remove_container_reports_failure_if_never_gone():
+    class Dummy(DockerCodeSandbox):
+        def __init__(self):
+            super().__init__(docker_bin="docker")
+        def _run_docker(self, args, timeout=10.0):
+            return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+    assert Dummy()._remove_container("askdata-sbx-test") is False

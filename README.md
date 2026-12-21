@@ -9,7 +9,7 @@ Built with FastAPI, SQLite, sqlglot and a local Qwen2.5 model through the siblin
 AskData now routes questions through **Grounded Auto** and adds two new tools beside safe SQL.
 
 - **Grounded Auto router:** local TF-IDF + logistic regression chooses sql/docs/code/clarify; held-out 92.19% accuracy, macro-F1 0.9201, zero docs/code -> SQL high-risk misroutes; abstains on low confidence or unavailable tools.
-- **Hybrid RAG:** upload .md/.txt docs via the sidebar or /api/datasets/{id}/documents. BM25 + local BAAI/bge-small-en-v1.5 embeddings + reciprocal rank fusion. Retrieval recall@5 100% vs 93.3% BM25; live citations 30/30, invalid citations 0, unanswerable refusal 4/4. Citation audit and honest refusals included.
+- **Hybrid RAG:** upload .md/.txt docs via the sidebar or /api/datasets/{id}/documents. BM25 + local BAAI/bge-small-en-v1.5 embeddings + reciprocal rank fusion. Retrieval recall@5 100% vs 93.3% BM25; live citations 30/30 with mandatory verbatim evidence quotes, invalid citations 0, unanswerable refusal 4/4. Citation audit and honest refusals included.
 - **Docker Code Execution Sandbox:** model-written pandas/numpy analyses run only in an isolated container (no network, read-only rootfs, read-only CSV mount, 512MB/1CPU/64pids/10s limits, output cap). Unavailable Docker => code route abstains to clarify; no raw exec fallback. Build image: docker build -t askdata-sandbox:py312 docker/sandbox.
 - **3B distillation experiment:** 4 synthetic domains, 96 verified 14B teacher traces, Qwen2.5-3B-Instruct LoRA (r=16, 2 epochs, train loss 0.2530). On 16 held-out template questions: base 3B 13/16 (81.25%) -> LoRA 3B 16/16 (100%) with 16/16 format valid and guard pass; 14B reference 15/16. Evaluation-only caveat: tiny synthetic held-out set, slower than base, no traffic routed to the student this cycle.
 - **Reports:** reports/router_metrics.json, reports/retrieval_metrics.json, reports/rag_answer_metrics.json, reports/distill_metrics.json, reports/distill_trace_report.json.
@@ -150,7 +150,7 @@ A fixed 12-question evaluation on the sample retail dataset compares the execute
 
 ## Tests and CI
 
-**172 tests** are collected: 165 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV type inference and upload failures, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
+**177 tests** are collected: 170 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV type inference and upload failures, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -184,7 +184,7 @@ src/askdata/
   main.py          FastAPI app
   cli.py           command line workflow
   static/          browser UI
-tests/             172 tests (165 pass, 7 Docker integration auto-skipped without image)
+tests/             177 tests (170 pass, 7 Docker integration auto-skipped without image)
 evals/             12 gold questions
 reports/           live model evaluation results
 scripts/           sample generator and evaluation runner

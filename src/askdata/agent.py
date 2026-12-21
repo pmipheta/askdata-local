@@ -82,13 +82,27 @@ class AgentService:
         except DatasetError:
             raise
         started = time.perf_counter()
-        decision = self.router.predict(question)
-        proposed = decision.family
-        confidence = round(float(decision.confidence), 4)
+        active_conversation = False
+        if conversation_id:
+            conversations = getattr(self.sql_service, "conversations", None)
+            if conversations is not None:
+                try:
+                    active_conversation = bool(conversations.get(conversation_id))
+                except Exception:
+                    active_conversation = False
+        if active_conversation:
+            decision = None
+            family = "sql"
+            proposed = "sql"
+            confidence = 1.0
+        else:
+            decision = self.router.predict(question)
+            proposed = decision.family
+            confidence = round(float(decision.confidence), 4)
+            family = decision.family
         base = self._base(dataset_id, question, conversation_id)
 
         unavailable: str | None = None
-        family = decision.family
         if family == "docs":
             available = self.docs is not None and self.docs.has_documents(dataset_id)
             if not available:
@@ -111,7 +125,7 @@ class AgentService:
 
         if family == "sql":
             result = dict(self.sql_service.ask(dataset_id, question, conversation_id))
-            result.update(route="sql", route_confidence=confidence, route_notes="Grounded Auto: sql route.",
+            result.update(route="sql", route_confidence=confidence, route_notes="Grounded Auto: sql route." + (" Continuing SQL conversation." if active_conversation else ""),
                           sources=[], code=None, sandbox=None)
             return result
 

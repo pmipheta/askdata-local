@@ -36,7 +36,9 @@ class EvidenceLLM:
         user_text = next(message["content"] for message in messages if message["role"] == "user")
         found = re.search(r"\[(doc-[a-f0-9]+#c\d+)\]", user_text)
         assert found, "RAG prompt did not contain an evidence chunk id"
-        return json.dumps({"answer": f"Revenue is total sales before tax [{found.group(1)}].", "insufficient": False})
+        cid = found.group(1)
+        return json.dumps({"answer": f"Revenue is total sales before tax [{cid}].", "citations": [cid],
+                           "quotes": [{"id": cid, "quote": "Revenue is total order value before tax."}], "insufficient": False})
 
 
 def build_app(settings, llm):

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -96,6 +97,18 @@ class DockerCodeSandbox:
             return None
         return value if isinstance(value, dict) else None
 
+    def _remove_container(self, name: str) -> bool:
+        """Force-remove a container and verify it is gone; retry briefly."""
+        for _ in range(3):
+            try:
+                self._run_docker(["rm", "-f", name], timeout=5)
+                check = self._run_docker(["container", "inspect", name], timeout=5)
+                if check.returncode != 0:
+                    return True
+            except (OSError, subprocess.SubprocessError):
+                continue
+        return False
+
     def run(self, code: str, csv_data: str, *, timeout_s: float | None = None) -> dict[str, Any]:
         if not isinstance(code, str) or not code.strip():
             raise SandboxUnavailable("No code was provided to the sandbox.")
@@ -106,11 +119,16 @@ class DockerCodeSandbox:
             )
         timeout = float(timeout_s or self.timeout_s)
         host_dir = Path(tempfile.mkdtemp(prefix="askdata_sandbox_"))
+        # Docker bind mounts preserve host permissions on Linux; the container runs as UID 65534.
+        os.chmod(host_dir, 0o755)
         container_name = "askdata-sbx-" + uuid.uuid4().hex[:12]
+        cleanup_ok = True
         started = time.perf_counter()
         try:
             (host_dir / "data.csv").write_text(csv_data, encoding="utf-8")
             (host_dir / "program.py").write_text(code, encoding="utf-8")
+            os.chmod(host_dir / "data.csv", 0o644)
+            os.chmod(host_dir / "program.py", 0o644)
             docker_args = [
                 "run", "--rm", "--name", container_name, "--pull", "never",
                 "--network", "none", "--read-only",
@@ -139,9 +157,8 @@ class DockerCodeSandbox:
                 proc.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 timed_out = True
-                try:
-                    subprocess.run([self.docker_bin, "rm", "-f", container_name], capture_output=True, timeout=5, check=False)
-                except (OSError, subprocess.SubprocessError):
+                cleanup_ok = self._remove_container(container_name)
+                if not cleanup_ok and proc.poll() is None:
                     proc.kill()
             for reader in readers:
                 reader.join(timeout=1)
@@ -151,7 +168,8 @@ class DockerCodeSandbox:
             stderr = err_parts[0].decode("utf-8", errors="replace") if err_parts else ""
             parsed = self._parse_stdout(stdout) if proc.returncode == 0 and not timed_out else None
             return {
-                "ok": bool(proc.returncode == 0 and not timed_out and parsed is not None),
+                "ok": bool(proc.returncode == 0 and not timed_out and parsed is not None and cleanup_ok),
+                "cleanup_ok": cleanup_ok,
                 "exit_code": proc.returncode,
                 "timed_out": timed_out,
                 "stdout": stdout,

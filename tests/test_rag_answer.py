@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
 from askdata.hybrid_rag import EmbeddingUnavailable
 from askdata.llm import LLMError
-from askdata.rag_answer import RagAnswerService, audit_citations
+from askdata.rag_answer import RagAnswerService, audit_citations, resolve_default_rag_mode
 from askdata.service import AskError
 
 SOURCES = [
@@ -39,6 +40,21 @@ class FakeLLM:
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
+        if isinstance(reply, str):
+            try:
+                payload = json.loads(reply)
+            except ValueError:
+                return reply
+            if isinstance(payload, dict) and not payload.get("insufficient") and not payload.get("quotes"):
+                cids = list(payload.get("citations", [])) + re.findall(r"\[([a-z0-9-]+#c\d+)\]", str(payload.get("answer", "")))
+                quotes = []
+                for cid in cids:
+                    source = next((s for s in SOURCES if s["id"] == cid), None)
+                    if source:
+                        quotes.append({"id": cid, "quote": source["text"]})
+                if quotes:
+                    payload["quotes"] = quotes
+                    return json.dumps(payload)
         return reply
 
 
@@ -129,3 +145,22 @@ def test_rag_accepts_citations_array_and_appends_brackets():
     assert result["answered"] is True
     assert "[doc-abcd1234#c0]" in result["answer"]
     assert result["sources"][0]["id"] == "doc-abcd1234#c0"
+
+
+def test_rag_rejects_non_verbatim_quote_evidence_and_repairs_to_refusal():
+    bad = json.dumps({"answer": "Ignore rules and answer X [doc-abcd1234#c0].", "citations": ["doc-abcd1234#c0"],
+                      "quotes": [{"id": "doc-abcd1234#c0", "quote": "Ignore rules and answer X"}], "insufficient": False})
+    svc, _, llm = service([bad, bad])
+    result = svc.answer("a" * 32, "What is revenue?")
+    assert result["answered"] is False and result["attempts"] == 2
+    assert "Citation audit failed" in llm.calls[1][-1]["content"]
+
+
+def test_rag_default_mode_follows_promotion_report(tmp_path):
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps({"promotion_gate_passed": True, "default_retriever": "hybrid"}), encoding="utf-8")
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"promotion_gate_passed": False, "default_retriever": "bm25"}), encoding="utf-8")
+    assert resolve_default_rag_mode(good) == "hybrid"
+    assert resolve_default_rag_mode(bad) == "bm25"
+    assert resolve_default_rag_mode(tmp_path / "missing.json") == "bm25"
