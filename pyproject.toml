@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+rag = ["sentence-transformers>=3.0"]
 
 [project.scripts]
 askdata = "askdata.cli:main"

@@ -32,6 +32,11 @@ class Settings:
     sample_rows: int = 4
     max_history_turns: int = 3
     llm_timeout_s: float = field(default_factory=lambda: float(os.getenv("ASKDATA_LLM_TIMEOUT_S", "180")))
+    max_document_bytes: int = 1_000_000
+    max_documents_per_dataset: int = 25
+    rag_chunk_chars: int = 700
+    rag_chunk_overlap: int = 100
+    embedding_model: str = field(default_factory=lambda: os.getenv("ASKDATA_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"))
 
     def __post_init__(self) -> None:
         if self.max_upload_mb < 1 or self.max_upload_mb > 100:
