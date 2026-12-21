@@ -39,7 +39,7 @@ def test_health_and_demo_endpoints(settings):
         assert health["model"] == "auto"
         demo = client.get("/api/demo").json()
         assert demo["sample_dataset"] == "retail_sales.csv"
-        assert len(demo["sample_questions"]) == 5
+        assert len(demo["sample_questions"]) == 7
 
 
 def test_sample_upload_and_dataset_lookup(settings):
@@ -50,7 +50,7 @@ def test_sample_upload_and_dataset_lookup(settings):
         dataset = payload["dataset"]
         assert dataset["row_count"] == 192
         assert len(payload["preview"]["rows"]) == 5
-        assert len(payload["sample_questions"]) == 5
+        assert len(payload["sample_questions"]) == 7
         looked_up = client.get("/api/datasets/" + dataset["id"]).json()
         assert looked_up["dataset"]["id"] == dataset["id"]
 

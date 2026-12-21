@@ -12,3 +12,9 @@ artifacts/
 *.sqlite3-shm
 .env
 *.egg-info/
+
+pip-build-env-*/
+pip-ephem-*/
+pip-metadata-*/
+pip-modern-*/
+pip-unpack-*/

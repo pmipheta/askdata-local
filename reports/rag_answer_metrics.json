@@ -1,0 +1,985 @@
+{
+  "n": 34,
+  "answerable": 30,
+  "unanswerable": 4,
+  "answered": 30,
+  "expected_citation_support": 1.0,
+  "invalid_citation_count": 0,
+  "unanswerable_refusal_rate": 1.0,
+  "errors": 0,
+  "avg_latency_ms": 2652.1,
+  "gates": {
+    "expected_citation_support>=0.95": true,
+    "invalid_citations==0": true,
+    "unanswerable_refusal>=0.90": true
+  },
+  "passed": true,
+  "model": "auto",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "details": [
+    {
+      "id": "rag-01",
+      "question": "How long do customers have to ask for their money back?",
+      "expected_doc_id": "refund_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "Customers have 30 days from delivery to ask for their money back. [doc-fb604cfb#c0]",
+      "source_filenames": [
+        "refund_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-fb604cfb#c0",
+          "doc_id": "doc-fb604cfb",
+          "chunk_index": 0,
+          "title": "Refund Policy",
+          "filename": "refund_policy.md",
+          "text": "# Refund policy\n\nCustomers may ask for their money back within 30 days of delivery. A full reimbursement is returned to the original payment method after the item is received. Opened technology products can be returned when faulty, with a receipt.",
+          "dense_score": 0.78534,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2467.0,
+      "error": null
+    },
+    {
+      "id": "rag-02",
+      "question": "When does an order arrive with the fastest delivery option?",
+      "expected_doc_id": "shipping_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "An order with the fastest delivery option arrives the next business day for orders placed before 2 pm. [doc-1c71ea96#c0]",
+      "source_filenames": [
+        "shipping_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-1c71ea96#c0",
+          "doc_id": "doc-1c71ea96",
+          "chunk_index": 0,
+          "title": "Shipping Policy",
+          "filename": "shipping_policy.md",
+          "text": "# Shipping policy\n\nStandard delivery arrives within three to five business days. Express delivery is the next business day for orders placed before 2 pm. Parcels are left with a neighbour only when the customer selects that option.",
+          "dense_score": 0.743014,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2765.4,
+      "error": null
+    },
+    {
+      "id": "rag-03",
+      "question": "How many months are manufacturing defects covered?",
+      "expected_doc_id": "warranty",
+      "answerable": true,
+      "answered": true,
+      "answer": "Manufacturing defects are covered for 24 months from purchase. [doc-ec719084#c0]",
+      "source_filenames": [
+        "warranty.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-ec719084#c0",
+          "doc_id": "doc-ec719084",
+          "chunk_index": 0,
+          "title": "Warranty",
+          "filename": "warranty.md",
+          "text": "# Product warranty\n\nManufacturing defects are covered for 24 months from purchase. Accidental drops, liquid damage and normal wear are not included. Warranty claims require the order number.",
+          "dense_score": 0.852594,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2463.8,
+      "error": null
+    },
+    {
+      "id": "rag-04",
+      "question": "Do you sell my personal information to advertisers?",
+      "expected_doc_id": "privacy_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "No, we do not sell personal data to advertisers. [doc-9d6c1836#c0]",
+      "source_filenames": [
+        "privacy_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-9d6c1836#c0",
+          "doc_id": "doc-9d6c1836",
+          "chunk_index": 0,
+          "title": "Privacy Policy",
+          "filename": "privacy_policy.md",
+          "text": "# Privacy policy\n\nWe collect contact details and order history to fulfil purchases. We never sell personal data to advertisers. Customers can request deletion by contacting the privacy team.",
+          "dense_score": 0.738859,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2388.4,
+      "error": null
+    },
+    {
+      "id": "rag-05",
+      "question": "How long are support tickets stored?",
+      "expected_doc_id": "data_retention",
+      "answerable": true,
+      "answered": true,
+      "answer": "Support tickets are stored for 18 months, then deleted. [doc-154f97cf#c0]",
+      "source_filenames": [
+        "data_retention.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-154f97cf#c0",
+          "doc_id": "doc-154f97cf",
+          "chunk_index": 0,
+          "title": "Data Retention",
+          "filename": "data_retention.md",
+          "text": "# Data retention schedule\n\nSupport tickets are kept for 18 months, then deleted. Invoice records must be retained for seven years for tax rules. Marketing consent logs are archived after three years.",
+          "dense_score": 0.783891,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2450.0,
+      "error": null
+    },
+    {
+      "id": "rag-06",
+      "question": "When is revenue recognised?",
+      "expected_doc_id": "revenue_recognition",
+      "answerable": true,
+      "answered": true,
+      "answer": "Revenue is recognized at the moment an order ships, excluding sales tax. [doc-32134f9e#c0]",
+      "source_filenames": [
+        "revenue_recognition.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-32134f9e#c0",
+          "doc_id": "doc-32134f9e",
+          "chunk_index": 0,
+          "title": "Revenue Recognition",
+          "filename": "revenue_recognition.md",
+          "text": "# Revenue recognition\n\nRevenue is recognised at the moment an order ships, excluding sales tax. Cancelled orders are removed from revenue. Discounts reduce the recorded order value.",
+          "dense_score": 0.833805,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2521.8,
+      "error": null
+    },
+    {
+      "id": "rag-07",
+      "question": "How many employees must a company have to be Enterprise?",
+      "expected_doc_id": "customer_segments",
+      "answerable": true,
+      "answered": true,
+      "answer": "A company must have 50 or more employees to be considered an Enterprise. [doc-83ddfceb#c0]",
+      "source_filenames": [
+        "customer_segments.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-83ddfceb#c0",
+          "doc_id": "doc-83ddfceb",
+          "chunk_index": 0,
+          "title": "Customer Segments",
+          "filename": "customer_segments.md",
+          "text": "# Customer segments\n\nEnterprise customers are organisations with 50 or more employees. Small Business covers firms with fewer than 50 staff. Consumer covers individual shoppers buying for personal use.",
+          "dense_score": 0.779253,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2442.8,
+      "error": null
+    },
+    {
+      "id": "rag-08",
+      "question": "How does billing work for a monthly subscription?",
+      "expected_doc_id": "subscription_billing",
+      "answerable": true,
+      "answered": true,
+      "answer": "Monthly subscriptions renew on the first day of each month, and upgrading mid-cycle is prorated with the difference appearing on the next invoice. [doc-6dc4aab2#c0]",
+      "source_filenames": [
+        "subscription_billing.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-6dc4aab2#c0",
+          "doc_id": "doc-6dc4aab2",
+          "chunk_index": 0,
+          "title": "Subscription Billing",
+          "filename": "subscription_billing.md",
+          "text": "# Subscription billing\n\nMonthly subscriptions renew on the first day of each month. Upgrading mid-cycle is prorated and the difference appears on the next invoice. Downgrades take effect at renewal.",
+          "dense_score": 0.797236,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2953.0,
+      "error": null
+    },
+    {
+      "id": "rag-09",
+      "question": "Can I use a promo code together with clearance items?",
+      "expected_doc_id": "promotions",
+      "answerable": true,
+      "answered": true,
+      "answer": "No, a discount code cannot be combined with clearance items or another coupon. [doc-4ce380e2#c0]",
+      "source_filenames": [
+        "promotions.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-4ce380e2#c0",
+          "doc_id": "doc-4ce380e2",
+          "chunk_index": 0,
+          "title": "Promotions",
+          "filename": "promotions.md",
+          "text": "# Promotions\n\nA discount code cannot be combined with clearance items or another coupon. Free-shipping promotions apply only to standard delivery. Employee discounts are handled separately.",
+          "dense_score": 0.840471,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2521.5,
+      "error": null
+    },
+    {
+      "id": "rag-10",
+      "question": "How much is 500 loyalty points worth?",
+      "expected_doc_id": "loyalty",
+      "answerable": true,
+      "answered": true,
+      "answer": "500 loyalty points are worth $25 off a future order. [doc-8d148e55#c0]",
+      "source_filenames": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-8d148e55#c0",
+          "doc_id": "doc-8d148e55",
+          "chunk_index": 0,
+          "title": "Loyalty",
+          "filename": "loyalty.md",
+          "text": "# Loyalty programme\n\nMembers earn one point per dollar spent. 100 points can be redeemed for $5 off a future order. Points expire 12 months after they are earned.",
+          "dense_score": 0.740014,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2525.3,
+      "error": null
+    },
+    {
+      "id": "rag-11",
+      "question": "What is the deadline for returning faulty stock to a supplier?",
+      "expected_doc_id": "supplier_returns",
+      "answerable": true,
+      "answered": true,
+      "answer": "The deadline for returning faulty stock to a supplier is within 14 days of discovery. [doc-cd4f3b64#c0]",
+      "source_filenames": [
+        "supplier_returns.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-cd4f3b64#c0",
+          "doc_id": "doc-cd4f3b64",
+          "chunk_index": 0,
+          "title": "Supplier Returns",
+          "filename": "supplier_returns.md",
+          "text": "# Supplier returns\n\nFaulty stock must be returned to the supplier within 14 days of discovery. A return authorisation number is required. Refurbishment costs are charged back to the supplier.",
+          "dense_score": 0.868002,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2640.6,
+      "error": null
+    },
+    {
+      "id": "rag-12",
+      "question": "What is the maximum speed for a forklift in the warehouse?",
+      "expected_doc_id": "warehouse_safety",
+      "answerable": true,
+      "answered": true,
+      "answer": "The maximum speed for a forklift in the warehouse is five miles per hour. [doc-c0762cfc#c0]",
+      "source_filenames": [
+        "warehouse_safety.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-c0762cfc#c0",
+          "doc_id": "doc-c0762cfc",
+          "chunk_index": 0,
+          "title": "Warehouse Safety",
+          "filename": "warehouse_safety.md",
+          "text": "# Warehouse safety\n\nForklifts must not travel faster than five miles per hour inside the warehouse. High-visibility vests and safety shoes are mandatory in loading zones. Pedestrians use marked walkways.",
+          "dense_score": 0.817768,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2581.2,
+      "error": null
+    },
+    {
+      "id": "rag-13",
+      "question": "When are invoices due?",
+      "expected_doc_id": "invoice_terms",
+      "answerable": true,
+      "answered": true,
+      "answer": "Invoices are due 30 days after they are issued. [doc-d89f10c4#c0]",
+      "source_filenames": [
+        "invoice_terms.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-d89f10c4#c0",
+          "doc_id": "doc-d89f10c4",
+          "chunk_index": 0,
+          "title": "Invoice Terms",
+          "filename": "invoice_terms.md",
+          "text": "# Invoice terms\n\nBusiness invoices are payable within 30 days of issue. Overdue balances attract a late fee of 1.5% per month. Questions about a bill go to accounts receivable.",
+          "dense_score": 0.766757,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2466.2,
+      "error": null
+    },
+    {
+      "id": "rag-14",
+      "question": "What response time is promised for a critical Enterprise outage?",
+      "expected_doc_id": "enterprise_support",
+      "answerable": true,
+      "answered": true,
+      "answer": "A response within one hour is promised for a critical Enterprise outage. [doc-4358e922#c0]",
+      "source_filenames": [
+        "enterprise_support.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-4358e922#c0",
+          "doc_id": "doc-4358e922",
+          "chunk_index": 0,
+          "title": "Enterprise Support",
+          "filename": "enterprise_support.md",
+          "text": "# Enterprise support\n\nEnterprise plans include 24/7 phone support. Severity-one outages receive a response within one hour. A named account manager is assigned to each enterprise customer.",
+          "dense_score": 0.754829,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2520.9,
+      "error": null
+    },
+    {
+      "id": "rag-15",
+      "question": "What dates are included in Q2?",
+      "expected_doc_id": "quarter_definitions",
+      "answerable": true,
+      "answered": true,
+      "answer": "Q2 covers the dates from 1 April through 30 June. [doc-6aa56c2f#c0]",
+      "source_filenames": [
+        "quarter_definitions.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-6aa56c2f#c0",
+          "doc_id": "doc-6aa56c2f",
+          "chunk_index": 0,
+          "title": "Quarter Definitions",
+          "filename": "quarter_definitions.md",
+          "text": "# Quarter definitions\n\nQ1 covers 1 January through 31 March. Q2 covers 1 April through 30 June. The latest complete month in the sample dataset is June 2024.",
+          "dense_score": 0.81914,
+          "rrf_score": 0.032522,
+          "score": 0.032522
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2499.4,
+      "error": null
+    },
+    {
+      "id": "rag-16",
+      "question": "Is the retail_sales sample real data?",
+      "expected_doc_id": "sample_data_limitations",
+      "answerable": true,
+      "answered": true,
+      "answer": "The retail_sales sample data is not real; it is synthetic and deterministic, intended for demos and tests. [doc-71881a4c#c0]",
+      "source_filenames": [
+        "sample_data_limitations.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-71881a4c#c0",
+          "doc_id": "doc-71881a4c",
+          "chunk_index": 0,
+          "title": "Sample Data Limitations",
+          "filename": "sample_data_limitations.md",
+          "text": "# Sample data limitations\n\nThe retail_sales dataset is synthetic and deterministic. It is intended for demos and tests, not real accounting or investment decisions. Revenue values are in US dollars.",
+          "dense_score": 0.839362,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2782.6,
+      "error": null
+    },
+    {
+      "id": "rag-17",
+      "question": "I want my money back, how many days do I have?",
+      "expected_doc_id": "refund_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "You have 30 days from the delivery date to ask for your money back. [doc-fb604cfb#c0]",
+      "source_filenames": [
+        "refund_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-fb604cfb#c0",
+          "doc_id": "doc-fb604cfb",
+          "chunk_index": 0,
+          "title": "Refund Policy",
+          "filename": "refund_policy.md",
+          "text": "# Refund policy\n\nCustomers may ask for their money back within 30 days of delivery. A full reimbursement is returned to the original payment method after the item is received. Opened technology products can be returned when faulty, with a receipt.",
+          "dense_score": 0.719435,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2573.8,
+      "error": null
+    },
+    {
+      "id": "rag-18",
+      "question": "What is the duration of the guarantee on defective products?",
+      "expected_doc_id": "warranty",
+      "answerable": true,
+      "answered": true,
+      "answer": "The guarantee on defective products lasts for 24 months from purchase. [doc-ec719084#c0]",
+      "source_filenames": [
+        "warranty.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-ec719084#c0",
+          "doc_id": "doc-ec719084",
+          "chunk_index": 0,
+          "title": "Warranty",
+          "filename": "warranty.md",
+          "text": "# Product warranty\n\nManufacturing defects are covered for 24 months from purchase. Accidental drops, liquid damage and normal wear are not included. Warranty claims require the order number.",
+          "dense_score": 0.768722,
+          "rrf_score": 0.016393,
+          "score": 0.016393
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2514.8,
+      "error": null
+    },
+    {
+      "id": "rag-19",
+      "question": "What happens to the personal details you collect?",
+      "expected_doc_id": "privacy_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "The personal details collected are used to fulfill purchases and can be deleted upon customer request. [doc-9d6c1836#c0]",
+      "source_filenames": [
+        "privacy_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-9d6c1836#c0",
+          "doc_id": "doc-9d6c1836",
+          "chunk_index": 0,
+          "title": "Privacy Policy",
+          "filename": "privacy_policy.md",
+          "text": "# Privacy policy\n\nWe collect contact details and order history to fulfil purchases. We never sell personal data to advertisers. Customers can request deletion by contacting the privacy team.",
+          "dense_score": 0.684492,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2643.4,
+      "error": null
+    },
+    {
+      "id": "rag-20",
+      "question": "How quickly does express delivery arrive?",
+      "expected_doc_id": "shipping_policy",
+      "answerable": true,
+      "answered": true,
+      "answer": "Express delivery arrives within the next business day for orders placed before 2 pm. [doc-1c71ea96#c0]",
+      "source_filenames": [
+        "shipping_policy.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-1c71ea96#c0",
+          "doc_id": "doc-1c71ea96",
+          "chunk_index": 0,
+          "title": "Shipping Policy",
+          "filename": "shipping_policy.md",
+          "text": "# Shipping policy\n\nStandard delivery arrives within three to five business days. Express delivery is the next business day for orders placed before 2 pm. Parcels are left with a neighbour only when the customer selects that option.",
+          "dense_score": 0.853587,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2574.1,
+      "error": null
+    },
+    {
+      "id": "rag-21",
+      "question": "When are revenues booked?",
+      "expected_doc_id": "revenue_recognition",
+      "answerable": true,
+      "answered": true,
+      "answer": "Revenues are booked at the moment an order ships, excluding sales tax. [doc-32134f9e#c0]",
+      "source_filenames": [
+        "revenue_recognition.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-32134f9e#c0",
+          "doc_id": "doc-32134f9e",
+          "chunk_index": 0,
+          "title": "Revenue Recognition",
+          "filename": "revenue_recognition.md",
+          "text": "# Revenue recognition\n\nRevenue is recognised at the moment an order ships, excluding sales tax. Cancelled orders are removed from revenue. Discounts reduce the recorded order value.",
+          "dense_score": 0.687231,
+          "rrf_score": 0.016393,
+          "score": 0.016393
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2566.9,
+      "error": null
+    },
+    {
+      "id": "rag-22",
+      "question": "How many reward points do I need for a $5 discount?",
+      "expected_doc_id": "loyalty",
+      "answerable": true,
+      "answered": true,
+      "answer": "You need 100 reward points for a $5 discount. [doc-8d148e55#c0]",
+      "source_filenames": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-8d148e55#c0",
+          "doc_id": "doc-8d148e55",
+          "chunk_index": 0,
+          "title": "Loyalty",
+          "filename": "loyalty.md",
+          "text": "# Loyalty programme\n\nMembers earn one point per dollar spent. 100 points can be redeemed for $5 off a future order. Points expire 12 months after they are earned.",
+          "dense_score": 0.752531,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2534.9,
+      "error": null
+    },
+    {
+      "id": "rag-23",
+      "question": "What safety equipment is required near forklifts?",
+      "expected_doc_id": "warehouse_safety",
+      "answerable": true,
+      "answered": true,
+      "answer": "High-visibility vests and safety shoes are required near forklifts in loading zones. [doc-c0762cfc#c0]",
+      "source_filenames": [
+        "warehouse_safety.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-c0762cfc#c0",
+          "doc_id": "doc-c0762cfc",
+          "chunk_index": 0,
+          "title": "Warehouse Safety",
+          "filename": "warehouse_safety.md",
+          "text": "# Warehouse safety\n\nForklifts must not travel faster than five miles per hour inside the warehouse. High-visibility vests and safety shoes are mandatory in loading zones. Pedestrians use marked walkways.",
+          "dense_score": 0.758718,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2565.2,
+      "error": null
+    },
+    {
+      "id": "rag-24",
+      "question": "What late payment charge applies to an overdue invoice?",
+      "expected_doc_id": "invoice_terms",
+      "answerable": true,
+      "answered": true,
+      "answer": "A late fee of 1.5% per month applies to overdue invoices. [doc-d89f10c4#c0]",
+      "source_filenames": [
+        "invoice_terms.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-d89f10c4#c0",
+          "doc_id": "doc-d89f10c4",
+          "chunk_index": 0,
+          "title": "Invoice Terms",
+          "filename": "invoice_terms.md",
+          "text": "# Invoice terms\n\nBusiness invoices are payable within 30 days of issue. Overdue balances attract a late fee of 1.5% per month. Questions about a bill go to accounts receivable.",
+          "dense_score": 0.802482,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2425.6,
+      "error": null
+    },
+    {
+      "id": "rag-25",
+      "question": "What support is included for top-tier business customers?",
+      "expected_doc_id": "enterprise_support",
+      "answerable": true,
+      "answered": true,
+      "answer": "Top-tier business customers receive 24/7 phone support, a response within one hour for severity-one outages, and a named account manager. [doc-4358e922#c0]",
+      "source_filenames": [
+        "enterprise_support.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-4358e922#c0",
+          "doc_id": "doc-4358e922",
+          "chunk_index": 0,
+          "title": "Enterprise Support",
+          "filename": "enterprise_support.md",
+          "text": "# Enterprise support\n\nEnterprise plans include 24/7 phone support. Severity-one outages receive a response within one hour. A named account manager is assigned to each enterprise customer.",
+          "dense_score": 0.633161,
+          "rrf_score": 0.032522,
+          "score": 0.032522
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 3175.0,
+      "error": null
+    },
+    {
+      "id": "rag-26",
+      "question": "How long is the data kept in the support system?",
+      "expected_doc_id": "data_retention",
+      "answerable": true,
+      "answered": true,
+      "answer": "The data in the support system is kept for 18 months, then deleted. [doc-154f97cf#c0]",
+      "source_filenames": [
+        "data_retention.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-154f97cf#c0",
+          "doc_id": "doc-154f97cf",
+          "chunk_index": 0,
+          "title": "Data Retention",
+          "filename": "data_retention.md",
+          "text": "# Data retention schedule\n\nSupport tickets are kept for 18 months, then deleted. Invoice records must be retained for seven years for tax rules. Marketing consent logs are archived after three years.",
+          "dense_score": 0.728906,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2625.6,
+      "error": null
+    },
+    {
+      "id": "rag-27",
+      "question": "Which months are in the first quarter?",
+      "expected_doc_id": "quarter_definitions",
+      "answerable": true,
+      "answered": true,
+      "answer": "The first quarter (Q1) includes the months of January, February, and March. [doc-6aa56c2f#c0]",
+      "source_filenames": [
+        "quarter_definitions.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-6aa56c2f#c0",
+          "doc_id": "doc-6aa56c2f",
+          "chunk_index": 0,
+          "title": "Quarter Definitions",
+          "filename": "quarter_definitions.md",
+          "text": "# Quarter definitions\n\nQ1 covers 1 January through 31 March. Q2 covers 1 April through 30 June. The latest complete month in the sample dataset is June 2024.",
+          "dense_score": 0.808279,
+          "rrf_score": 0.032522,
+          "score": 0.032522
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2624.9,
+      "error": null
+    },
+    {
+      "id": "rag-28",
+      "question": "How large must a business be to count as Enterprise?",
+      "expected_doc_id": "customer_segments",
+      "answerable": true,
+      "answered": true,
+      "answer": "A business must have 50 or more employees to be considered an Enterprise. [doc-83ddfceb#c0]",
+      "source_filenames": [
+        "customer_segments.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-83ddfceb#c0",
+          "doc_id": "doc-83ddfceb",
+          "chunk_index": 0,
+          "title": "Customer Segments",
+          "filename": "customer_segments.md",
+          "text": "# Customer segments\n\nEnterprise customers are organisations with 50 or more employees. Small Business covers firms with fewer than 50 staff. Consumer covers individual shoppers buying for personal use.",
+          "dense_score": 0.698782,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2450.3,
+      "error": null
+    },
+    {
+      "id": "rag-29",
+      "question": "Can a discount coupon stack with clearance items?",
+      "expected_doc_id": "promotions",
+      "answerable": true,
+      "answered": true,
+      "answer": "A discount coupon cannot be combined with clearance items. [doc-4ce380e2#c0]",
+      "source_filenames": [
+        "promotions.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-4ce380e2#c0",
+          "doc_id": "doc-4ce380e2",
+          "chunk_index": 0,
+          "title": "Promotions",
+          "filename": "promotions.md",
+          "text": "# Promotions\n\nA discount code cannot be combined with clearance items or another coupon. Free-shipping promotions apply only to standard delivery. Employee discounts are handled separately.",
+          "dense_score": 0.779957,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2221.8,
+      "error": null
+    },
+    {
+      "id": "rag-30",
+      "question": "Are the sample sales values suitable for real accounting?",
+      "expected_doc_id": "sample_data_limitations",
+      "answerable": true,
+      "answered": true,
+      "answer": "The sample sales values are not suitable for real accounting because the dataset is synthetic and deterministic, intended only for demos and tests. [doc-71881a4c#c0]",
+      "source_filenames": [
+        "sample_data_limitations.md"
+      ],
+      "sources": [
+        {
+          "id": "doc-71881a4c#c0",
+          "doc_id": "doc-71881a4c",
+          "chunk_index": 0,
+          "title": "Sample Data Limitations",
+          "filename": "sample_data_limitations.md",
+          "text": "# Sample data limitations\n\nThe retail_sales dataset is synthetic and deterministic. It is intended for demos and tests, not real accounting or investment decisions. Revenue values are in US dollars.",
+          "dense_score": 0.786958,
+          "rrf_score": 0.032787,
+          "score": 0.032787
+        }
+      ],
+      "invalid_citations": [],
+      "expected_cited": true,
+      "refusal": false,
+      "attempts": 1,
+      "latency_ms": 2851.9,
+      "error": null
+    },
+    {
+      "id": "rag-31",
+      "question": "What is the CEO's home address?",
+      "expected_doc_id": null,
+      "answerable": false,
+      "answered": false,
+      "answer": "The document excerpts do not contain the CEO's home address.",
+      "source_filenames": [],
+      "sources": [],
+      "invalid_citations": [],
+      "expected_cited": false,
+      "refusal": true,
+      "attempts": 1,
+      "latency_ms": 4349.4,
+      "error": null
+    },
+    {
+      "id": "rag-32",
+      "question": "How many employees work in the London office?",
+      "expected_doc_id": null,
+      "answerable": false,
+      "answered": false,
+      "answer": "The number of employees working in the London office is not provided in the given excerpts.",
+      "source_filenames": [],
+      "sources": [],
+      "invalid_citations": [],
+      "expected_cited": false,
+      "refusal": true,
+      "attempts": 1,
+      "latency_ms": 2146.1,
+      "error": null
+    },
+    {
+      "id": "rag-33",
+      "question": "What is the company stock ticker symbol?",
+      "expected_doc_id": null,
+      "answerable": false,
+      "answered": false,
+      "answer": "The company stock ticker symbol is not provided in the given excerpts.",
+      "source_filenames": [],
+      "sources": [],
+      "invalid_citations": [],
+      "expected_cited": false,
+      "refusal": true,
+      "attempts": 1,
+      "latency_ms": 1968.3,
+      "error": null
+    },
+    {
+      "id": "rag-34",
+      "question": "When will the next product launch happen?",
+      "expected_doc_id": null,
+      "answerable": false,
+      "answered": false,
+      "answer": "The document excerpts do not contain information about the next product launch date.",
+      "source_filenames": [],
+      "sources": [],
+      "invalid_citations": [],
+      "expected_cited": false,
+      "refusal": true,
+      "attempts": 1,
+      "latency_ms": 4368.7,
+      "error": null
+    }
+  ]
+}

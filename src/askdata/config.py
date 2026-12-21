@@ -37,6 +37,8 @@ class Settings:
     rag_chunk_chars: int = 700
     rag_chunk_overlap: int = 100
     embedding_model: str = field(default_factory=lambda: os.getenv("ASKDATA_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"))
+    sandbox_image: str = field(default_factory=lambda: os.getenv("ASKDATA_SANDBOX_IMAGE", "askdata-sandbox:py312"))
+    sandbox_timeout_s: float = field(default_factory=lambda: float(os.getenv("ASKDATA_SANDBOX_TIMEOUT_S", "10")))
 
     def __post_init__(self) -> None:
         if self.max_upload_mb < 1 or self.max_upload_mb > 100:

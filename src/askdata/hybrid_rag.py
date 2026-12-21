@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import uuid
@@ -78,6 +79,10 @@ class SentenceTransformerEmbedder:
     def __init__(self, model_name: str):
         self.model_name = model_name
         self._model: Any | None = None
+        self.cache_folder = os.getenv("ASKDATA_HF_HOME") or str(
+            Path(__file__).resolve().parents[2] / "artifacts" / "hf_cache"
+        )
+        Path(self.cache_folder).mkdir(parents=True, exist_ok=True)
 
     def _get_model(self):
         if self._model is None:
@@ -88,7 +93,7 @@ class SentenceTransformerEmbedder:
                     "sentence-transformers is not installed. Install the optional rag extra: pip install -e '.[rag]'"
                 ) from exc
             try:
-                self._model = SentenceTransformer(self.model_name, device="cpu")
+                self._model = SentenceTransformer(self.model_name, device="cpu", cache_folder=self.cache_folder)
             except Exception as exc:
                 raise EmbeddingUnavailable(f"Could not load local embedding model {self.model_name}: {exc}") from exc
         return self._model
@@ -278,7 +283,11 @@ class HybridRetriever:
         chunks = self.store._all_chunks(dataset_id)
         if not chunks or not (query or "").strip():
             return []
-        bm25 = bm25_rank(chunks, query, k=20)
+        if mode == "bm25":
+            return bm25_rank(chunks, query, k=min(k, 20))
         vectors = self.store._load_embeddings(dataset_id)
         dense = dense_rank(chunks, vectors, self.embedder.embed_query(query), k=20)
+        if mode == "dense":
+            return dense[:k]
+        bm25 = bm25_rank(chunks, query, k=20)
         return self._fuse(bm25, dense, k, mode)
