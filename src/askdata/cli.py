@@ -67,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     service = AskService(store, llm, settings, ConversationStore(settings.max_history_turns))
     try:
         if args.command == "upload":
-            dataset = store.create_from_csv_bytes(Path(args.csv).name, Path(args.csv).read_bytes())
+            dataset = store.create_from_upload(Path(args.csv).name, Path(args.csv).read_bytes())
             print(json.dumps({"dataset_id": dataset["id"], "filename": dataset["filename"], "rows": dataset["row_count"]}, indent=2))
             return 0
         if args.command == "demo":

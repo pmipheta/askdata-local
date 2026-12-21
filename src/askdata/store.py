@@ -201,6 +201,57 @@ class DatasetStore:
         except Exception as exc:
             raise DatasetError(f"Could not load CSV: {exc}") from exc
 
+    def create_from_upload(self, filename: str, content: bytes) -> dict[str, Any]:
+        suffix = Path(filename).suffix.lower()
+        if suffix == ".csv":
+            return self.create_from_csv_bytes(filename, content)
+        if suffix not in {".tsv", ".json", ".jsonl", ".xlsx"}:
+            raise DatasetError("Unsupported file type. Upload CSV, TSV, JSON, JSONL, or XLSX.")
+        if not content:
+            raise DatasetError("The uploaded file is empty.")
+        if len(content) > self.settings.max_upload_bytes:
+            raise DatasetError(f"File is too large. Maximum size is {self.settings.max_upload_mb} MB.")
+        try:
+            if suffix == ".tsv":
+                text = content.decode("utf-8-sig")
+                df = pd.read_csv(io.StringIO(text), sep="\t", keep_default_na=True)
+            elif suffix == ".xlsx":
+                df = pd.read_excel(io.BytesIO(content), sheet_name=0, engine="openpyxl")
+            else:
+                text = content.decode("utf-8-sig")
+                if suffix == ".jsonl":
+                    records = [json.loads(line) for line in text.splitlines() if line.strip()]
+                    if not records:
+                        raise DatasetError("The JSONL file has no rows.")
+                    df = pd.json_normalize(records)
+                else:
+                    data = json.loads(text)
+                    if isinstance(data, list):
+                        df = pd.json_normalize(data)
+                    elif isinstance(data, dict) and data and all(isinstance(v, list) for v in data.values()):
+                        df = pd.DataFrame(data)
+                    else:
+                        df = pd.json_normalize([data])
+        except DatasetError:
+            raise
+        except Exception as exc:
+            raise DatasetError(f"Could not read {suffix} file: {exc}") from exc
+        if not isinstance(df, pd.DataFrame) or (df.empty and len(df.columns) == 0):
+            raise DatasetError("The file has no columns.")
+        if len(df.columns) > 200:
+            raise DatasetError("File has too many columns (maximum 200).")
+        if len(df) > self.settings.max_upload_rows:
+            raise DatasetError(f"File has too many rows (maximum {self.settings.max_upload_rows:,}).")
+        if len(df) == 0:
+            raise DatasetError("The file has a header but no data rows.")
+        try:
+            df = _normalize_dataframe(df)
+            return self._save(df, Path(filename).name[:120] or "upload.csv", source=f"upload:{suffix[1:]}")
+        except DatasetError:
+            raise
+        except Exception as exc:
+            raise DatasetError(f"Could not load uploaded file: {exc}") from exc
+
     def create_sample(self, sample_csv: Path) -> dict[str, Any]:
         return self.create_from_csv_bytes(sample_csv.name, sample_csv.read_bytes())
 

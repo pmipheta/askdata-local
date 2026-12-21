@@ -70,7 +70,7 @@ def test_upload_endpoint_rejects_non_csv(settings):
     with TestClient(create_app(settings)) as client:
         response = client.post("/api/datasets", files={"file": ("notes.txt", b"hello", "text/plain")})
         assert response.status_code == 400
-        assert ".csv" in response.json()["detail"]
+        assert "Unsupported file type" in response.json()["detail"]
 
 
 def test_ask_endpoint_with_fake_llm(settings):
@@ -125,3 +125,30 @@ def test_ask_endpoint_clarify_does_not_call_model(settings):
         assert data["result"]["rows"] == []
         assert "specific" in data["answer"].lower()
         assert fake.calls == 0
+
+
+class ChatFakeLLM:
+    def __init__(self):
+        self.calls = 0
+    def complete(self, messages, *, max_tokens=800, temperature=0.0):
+        self.calls += 1
+        return "This is a general answer."
+
+
+def test_general_chat_without_dataset(settings):
+    fake = ChatFakeLLM()
+    with TestClient(create_app(settings, llm=fake)) as client:
+        response = client.post("/api/chat", json={"question": "What is a language model?"})
+        assert response.status_code == 200
+        data = response.json()
+        assert data["route"] == "chat" and data["answer"] == "This is a general answer."
+        assert data["result"]["rows"] == [] and data["sources"] == []
+        assert fake.calls == 1
+
+
+def test_upload_json_dataset_endpoint(settings):
+    with TestClient(create_app(settings)) as client:
+        payload = json.dumps([{"name": "Ada", "score": 10}, {"name": "Grace", "score": 20}]).encode()
+        response = client.post("/api/datasets", files={"file": ("scores.json", payload, "application/json")})
+        assert response.status_code == 200
+        assert response.json()["dataset"]["row_count"] == 2

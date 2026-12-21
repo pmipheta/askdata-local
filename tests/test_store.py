@@ -72,3 +72,20 @@ def test_missing_and_empty_values_are_serialized_as_null(store):
     assert preview["rows"][1] == [None, "b"]
     assert preview["rows"][2] == [3, None]
     assert dataset["columns"][0]["missing_count"] == 1
+
+
+def test_upload_supports_tsv_json_jsonl_and_xlsx(store):
+    import io
+    import json
+
+    import pandas as pd
+    tsv = store.create_from_upload("data.tsv", b"name\tscore\nAda\t10\nGrace\t20\n")
+    assert tsv["row_count"] == 2 and [c["name"] for c in tsv["columns"]] == ["name", "score"]
+    j = store.create_from_upload("data.json", json.dumps([{"name": "Ada", "score": 10}, {"name": "Grace", "score": 20}]).encode())
+    assert j["row_count"] == 2
+    jl = store.create_from_upload("data.jsonl", b'{"name":"Ada","score":10}\n{"name":"Grace","score":20}\n')
+    assert jl["row_count"] == 2
+    buf = io.BytesIO()
+    pd.DataFrame([{"name": "Ada", "score": 10}, {"name": "Grace", "score": 20}]).to_excel(buf, index=False)
+    x = store.create_from_upload("data.xlsx", buf.getvalue())
+    assert x["row_count"] == 2 and [c["name"] for c in x["columns"]] == ["name", "score"]

@@ -43,7 +43,8 @@ The browser talks to FastAPI on port 8010. CSV uploads become a local SQLite dat
 
 ## What you can do
 
-- Drag and drop a CSV (max 5 MB, 250,000 rows, 200 columns)
+- Drag and drop a data file: CSV, TSV, JSON, JSONL or XLSX (max 5 MB, 250,000 rows, 200 columns)
+- No file? Ask a general question in the chat box — needs no dataset; for CSV/data questions, load the sample or upload a file first.
 - Load a deterministic 192-row retail sales sample with one click
 - Ask questions such as *“Which region grew fastest from Q1 to Q2?”*
 - Get a plain-English answer, a result table, a bar/line/scatter chart and visible assumptions
@@ -150,7 +151,7 @@ A fixed 12-question evaluation on the sample retail dataset compares the execute
 
 ## Tests and CI
 
-**177 tests** are collected: 170 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV type inference and upload failures, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
+**180 tests** are collected: 173 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV/TSV/JSON/JSONL/XLSX type inference and upload failures, general chat without a dataset, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -184,7 +185,7 @@ src/askdata/
   main.py          FastAPI app
   cli.py           command line workflow
   static/          browser UI
-tests/             177 tests (170 pass, 7 Docker integration auto-skipped without image)
+tests/             180 tests (173 pass, 7 Docker integration auto-skipped without image)
 evals/             12 gold questions
 reports/           live model evaluation results
 scripts/           sample generator and evaluation runner

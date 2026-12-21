@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +16,7 @@ from .agent import AgentService
 from .code_answer import CodeAnswerService
 from .config import Settings
 from .hybrid_rag import DocumentError, EmbeddingUnavailable, HybridDocumentStore, HybridRetriever
-from .llm import ChatClient, GatewayLLMClient
+from .llm import ChatClient, GatewayLLMClient, LLMError
 from .rag_answer import RagAnswerService
 from .service import AskError, AskService, ConversationStore
 from .store import SAMPLE_CSV_PATH, DatasetError, DatasetStore
@@ -32,6 +34,11 @@ SAMPLE_QUESTIONS = [
     "According to the glossary, how is revenue defined?",
     "Use pandas to calculate the correlation between units and revenue.",
 ]
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=1, max_length=2000)
 
 
 class AskRequest(BaseModel):
@@ -116,16 +123,32 @@ def create_app(
     @app.post("/api/datasets")
     async def upload_dataset(file: UploadFile = File(...)) -> dict[str, Any]:
         filename = file.filename or "upload.csv"
-        if Path(filename).suffix.lower() != ".csv":
-            raise HTTPException(status_code=400, detail="Please upload a .csv file.")
         content = await file.read(settings.max_upload_bytes + 1)
         if len(content) > settings.max_upload_bytes:
-            raise HTTPException(status_code=400, detail=f"CSV is too large. Maximum size is {settings.max_upload_mb} MB.")
+            raise HTTPException(status_code=400, detail=f"File is too large. Maximum size is {settings.max_upload_mb} MB.")
         try:
-            dataset = store.create_from_csv_bytes(filename, content)
+            dataset = store.create_from_upload(filename, content)
         except DatasetError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return _dataset_payload(dataset, store, rag_service)
+
+    @app.post("/api/chat")
+    async def general_chat(payload: ChatRequest) -> dict[str, Any]:
+        started = time.perf_counter()
+        messages = [
+            {"role": "system", "content": "You are AskData Local, a helpful private assistant. No data file is loaded. Answer general questions directly and honestly. If the user asks about their CSV or data, tell them to load the sample dataset or upload a file first."},
+            {"role": "user", "content": payload.question},
+        ]
+        try:
+            reply = llm.complete(messages, max_tokens=512, temperature=0.0)
+        except LLMError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        return {"conversation_id": uuid.uuid4().hex, "dataset_id": None, "question": payload.question, "answer": reply.strip(),
+                "route": "chat", "route_confidence": 1.0, "route_notes": "General chat: no dataset loaded.",
+                "sql": None, "assumptions": [], "chart": {"type": "table", "x": None, "y": None, "title": ""},
+                "result": {"columns": [], "rows": [], "row_count": 0, "truncated": False, "execution_ms": 0.0},
+                "sources": [], "code": None, "sandbox": None, "attempts": 1,
+                "latency_ms": round((time.perf_counter() - started) * 1000, 1)}
 
     @app.post("/api/datasets/sample")
     async def demo_dataset(with_docs: bool = False) -> dict[str, Any]:
