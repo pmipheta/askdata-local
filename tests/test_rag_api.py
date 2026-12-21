@@ -96,7 +96,7 @@ def test_docs_route_without_documents_abstains_via_api(settings):
 def test_document_upload_rejects_unsupported_type(settings):
     with TestClient(build_app(settings, EvidenceLLM())) as client:
         dataset = client.post("/api/datasets/sample").json()["dataset"]
-        response = client.post("/api/datasets/" + dataset["id"] + "/documents", files={"file": ("bad.pdf", b"%PDF", "application/pdf")})
+        response = client.post("/api/datasets/" + dataset["id"] + "/documents", files={"file": ("bad.docx", b"not a pdf", "application/octet-stream")})
         assert response.status_code == 400
         assert ".md" in response.json()["detail"]
 
@@ -104,3 +104,33 @@ def test_document_upload_rejects_unsupported_type(settings):
 def test_documents_for_missing_dataset_returns_404(settings):
     with TestClient(build_app(settings, EvidenceLLM())) as client:
         assert client.get("/api/datasets/" + "a" * 32 + "/documents").status_code == 404
+
+
+def _text_pdf(text: str) -> bytes:
+    import io
+
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=300, height=300)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"), NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    stream = DecodedStreamObject()
+    escape = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    stream.set_data(("BT /F1 12 Tf 20 200 Td (" + escape + ") Tj ET").encode("latin-1"))
+    page[NameObject("/Contents")] = stream
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def test_document_upload_accepts_pdf_text(settings):
+    llm = EvidenceLLM()
+    pdf = _text_pdf("Revenue is total order value before tax.")
+    with TestClient(build_app(settings, llm)) as client:
+        dataset = client.post("/api/datasets/sample").json()["dataset"]
+        response = client.post("/api/datasets/" + dataset["id"] + "/documents", files={"file": ("finance.pdf", pdf, "application/pdf")})
+        assert response.status_code == 200, response.text
+        assert response.json()["document"]["filename"] == "finance.pdf"
+        answer = client.post("/api/datasets/" + dataset["id"] + "/ask", json={"question": "According to the glossary, how is revenue defined?"}).json()
+        assert answer["route"] == "docs" and answer["sources"][0]["filename"] == "finance.pdf"

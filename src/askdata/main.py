@@ -15,7 +15,7 @@ from . import __version__
 from .agent import AgentService
 from .code_answer import CodeAnswerService
 from .config import Settings
-from .hybrid_rag import DocumentError, EmbeddingUnavailable, HybridDocumentStore, HybridRetriever
+from .hybrid_rag import DocumentError, EmbeddingUnavailable, HybridDocumentStore, HybridRetriever, extract_document_text
 from .llm import ChatClient, GatewayLLMClient, LLMError
 from .rag_answer import RagAnswerService
 from .service import AskError, AskService, ConversationStore
@@ -187,13 +187,9 @@ def create_app(
         if len(content) > settings.max_document_bytes:
             raise HTTPException(status_code=400, detail=f"Document is too large (maximum {settings.max_document_bytes} bytes).")
         try:
-            text = content.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            try:
-                text = content.decode("latin-1")
-            except UnicodeDecodeError as exc:
-                raise HTTPException(status_code=400, detail="Could not decode the document.") from exc
-        try:
+            text = extract_document_text(filename, content)
+            if len(text.encode("utf-8")) > settings.max_document_bytes:
+                raise DocumentError(f"Document is too large (maximum {settings.max_document_bytes} bytes).")
             record = rag_service.add_document(dataset_id, filename, text, title)
         except DocumentError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc

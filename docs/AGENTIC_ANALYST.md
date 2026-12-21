@@ -13,7 +13,7 @@ Local TF-IDF word+char logistic regression chooses sql, docs, code or clarify wi
 
 ## 2. Hybrid RAG
 
-Supporting documents (.md/.markdown/.txt) are uploaded per dataset through /api/datasets/{id}/documents. Chunking is about 700 chars with 100 overlap. Retrieval uses pure-Python BM25 plus local BAAI/bge-small-en-v1.5 dense embeddings, fused with Reciprocal Rank Fusion (k=60, top5). Model cache is in ignored artifacts/hf_cache; ASKDATA_HF_HOME can override it.
+Supporting documents (.md/.markdown/.txt/.pdf) are uploaded per dataset through /api/datasets/{id}/documents. Chunking is about 700 chars with 100 overlap. Retrieval uses pure-Python BM25 plus local BAAI/bge-small-en-v1.5 dense embeddings, fused with Reciprocal Rank Fusion (k=60, top5). Model cache is in ignored artifacts/hf_cache; ASKDATA_HF_HOME can override it.
 
 | Mode | Recall@5 | MRR | Top-1 | Median retrieval |
 | --- | ---: | ---: | ---: | ---: |

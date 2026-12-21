@@ -151,7 +151,7 @@ A fixed 12-question evaluation on the sample retail dataset compares the execute
 
 ## Tests and CI
 
-**180 tests** are collected: 173 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV/TSV/JSON/JSONL/XLSX type inference and upload failures, general chat without a dataset, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
+**181 tests** are collected: 174 pass locally without a GPU, while 7 real-Docker sandbox integration tests auto-skip unless the sandbox image and Docker access are available. Tests cover CSV/TSV/JSON/JSONL/XLSX type inference and upload failures, PDF document extraction, general chat without a dataset, path safety, SQL validation and authorizer bypass attempts, Grounded Auto routing/abstention, Hybrid RAG retrieval/citations/refusal, Docker sandbox policy, code-route repair, result grading, LLM JSON extraction, FastAPI endpoints and leakage-free distillation splits.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -185,7 +185,7 @@ src/askdata/
   main.py          FastAPI app
   cli.py           command line workflow
   static/          browser UI
-tests/             180 tests (173 pass, 7 Docker integration auto-skipped without image)
+tests/             181 tests (174 pass, 7 Docker integration auto-skipped without image)
 evals/             12 gold questions
 reports/           live model evaluation results
 scripts/           sample generator and evaluation runner

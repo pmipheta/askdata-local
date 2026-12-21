@@ -67,8 +67,8 @@ button,input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}a
     <div class="eyebrow">Your dataset</div>
     <label class="drop" id="drop"><strong>Drop a data file here</strong><span>CSV · TSV · JSON · JSONL · XLSX · max 5 MB</span><input id="fileInput" type="file" accept=".csv,.tsv,.json,.jsonl,.xlsx,text/csv,text/tab-separated-values,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
     <button class="btn sun" id="sampleBtn" type="button">Load sample sales data + glossary</button>
-    <input class="doc-file" id="docInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple>
-    <button class="btn lime hidden" id="docBtn" type="button">Add .md / .txt documents</button>
+    <input class="doc-file" id="docInput" type="file" accept=".md,.markdown,.txt,.pdf,text/markdown,text/plain,application/pdf" multiple>
+    <button class="btn lime hidden" id="docBtn" type="button">Add docs (.md / .txt / .pdf)</button>
     <div class="dataset-card hidden" id="datasetCard"><div class="file" id="datasetFile"></div><div class="meta" id="datasetMeta"></div><div class="cols" id="datasetCols"></div></div>
     <div class="docs-card hidden" id="docsCard"><b>Supporting documents</b><div id="docList" style="margin-top:5px"></div></div>
     <div class="suggestions hidden" id="suggestions"><div class="eyebrow">Try asking</div><div id="suggestList" style="display:flex;flex-direction:column;gap:7px"></div></div>

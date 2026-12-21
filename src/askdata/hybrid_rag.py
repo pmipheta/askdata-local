@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import re
@@ -16,7 +17,8 @@ import numpy as np
 from .config import Settings
 from .store import DATASET_ID_RE
 
-ALLOWED_SUFFIXES = {".md", ".markdown", ".txt"}
+ALLOWED_SUFFIXES = {".md", ".markdown", ".txt", ".pdf"}
+MAX_PDF_PAGES = 100
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "in", "is", "it",
@@ -31,6 +33,40 @@ class DocumentError(ValueError):
 
 class EmbeddingUnavailable(RuntimeError):
     """Optional local embedding runtime/model is not available."""
+
+
+def extract_document_text(filename: str, content: bytes) -> str:
+    """Decode text documents or extract selectable text from a PDF."""
+    suffix = Path(filename).suffix.lower()
+    if suffix not in ALLOWED_SUFFIXES:
+        raise DocumentError("Only .md, .markdown, .txt and .pdf documents are supported.")
+    if suffix == ".pdf":
+        try:
+            from pypdf import PdfReader
+        except ImportError as exc:
+            raise DocumentError("PDF support requires the pypdf package.") from exc
+        try:
+            reader = PdfReader(io.BytesIO(content))
+            if reader.is_encrypted and not reader.decrypt(""):
+                raise DocumentError("This PDF is password protected and cannot be read.")
+            if len(reader.pages) > MAX_PDF_PAGES:
+                raise DocumentError(f"PDF has too many pages (maximum {MAX_PDF_PAGES}).")
+            pages = [(page.extract_text() or "").strip() for page in reader.pages]
+        except DocumentError:
+            raise
+        except Exception as exc:
+            raise DocumentError(f"Could not read PDF: {exc}") from exc
+        text = "\n\n".join(page for page in pages if page)
+        if not text.strip():
+            raise DocumentError("No selectable text found in PDF. Scanned/image-only PDFs are not supported without OCR.")
+        return text
+    try:
+        return content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        try:
+            return content.decode("latin-1")
+        except UnicodeDecodeError as exc:
+            raise DocumentError("Could not decode the document.") from exc
 
 
 class EmbeddingBackend(Protocol):
@@ -183,7 +219,7 @@ class HybridDocumentStore:
     def add_document(self, dataset_id: str, filename: str, text: str, title: str | None = None) -> dict[str, Any]:
         suffix = Path(filename).suffix.lower()
         if suffix not in ALLOWED_SUFFIXES:
-            raise DocumentError("Only .md, .markdown and .txt documents are supported.")
+            raise DocumentError("Only .md, .markdown, .txt and .pdf documents are supported.")
         if not isinstance(text, str) or not text.strip():
             raise DocumentError("The document is empty.")
         if len(text.encode("utf-8")) > self.settings.max_document_bytes:

@@ -72,7 +72,7 @@ def test_document_upload_persists_chunks_and_embeddings(settings, sample_dataset
     assert reloaded._all_chunks(sample_dataset["id"])[0]["text"].startswith("Revenue")
 
 
-@pytest.mark.parametrize("filename", ["notes.pdf", "data.csv", "image.png", "script.py"])
+@pytest.mark.parametrize("filename", ["notes.docx", "data.csv", "image.png", "script.py"])
 def test_document_extension_rejected(settings, sample_dataset, filename):
     store = HybridDocumentStore(settings, embedder=FixedEmbedder({}))
     with pytest.raises(DocumentError, match="\.md"):
