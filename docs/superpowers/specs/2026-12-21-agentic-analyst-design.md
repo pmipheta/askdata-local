@@ -1,7 +1,7 @@
 # AskData Local — Agentic Data Analyst Upgrade Design
 
 - Date: 2026-12-21
-- Status: proposed — waiting for human approval before planning/building
+- Status: proposed — revised after builder review, waiting for human approval before planning/building
 - Chosen order from the conversation: **AskData Local first**, then apply proven pieces back to LLM Inference Gateway
 - Scope: four upgrades — Grounded Auto routing, Hybrid RAG, a real Code Execution Sandbox and Distillation Fine-tuning of a 3B student
 
@@ -22,6 +22,9 @@ Grounded Auto router (cheap local classifier, no model call)
 ~~~
 
 Grounding is the product. The router chooses the least powerful tool that can answer, the SQL path stays the default for tabular questions, retrieved documents must be cited, code runs only in isolation and every route exposes evidence in the UI.
+
+### Language scope
+English-first for this cycle. The existing UI, schema labels, evaluation sets and prompts are English. Supporting Thai questions would change router training, tokenization and embedding choices and needs its own evaluated test set, so it is deliberately deferred to a follow-up rather than bolted on without measurement. A Thai follow-up can add multilingual embeddings and Thai labelled sets later.
 
 ## 2. Goals
 
@@ -126,8 +129,9 @@ No model call is used just to choose the route.
 - clarify → deterministic helpful response with one targeted question or missing-capability note. No model call needed for v1.
 
 ### Evaluation gate
-- Held-out route accuracy ≥ 90% and macro-F1 reported per class on the router set.
-- Dangerous misroutes (code request sent to SQL after sandbox exists) audited.
+- Held-out overall route accuracy ≥ 90% and macro-F1 ≥ 0.85, with per-class precision/recall and the final confusion matrix reported.
+- **High-risk misroute = zero tolerance on the held-out test:** any item labelled `docs` or `code` that is routed directly to `sql` is release-blocking for that route; the fix is a class-specific confidence threshold or abstention to `clarify`, not hiding the case. Other confusions (e.g. `sql → clarify`) are reported and tuned on dev.
+- If a predicted tool is unavailable or confidence is low, routing abstains to `clarify` rather than falling through to a different executable tool.
 - Existing SQL answers, 12/12 evaluation and tests unchanged.
 - If confidence threshold routes too many normal SQL questions to clarify, tune on dev; report the final confusion matrix.
 
@@ -139,7 +143,7 @@ A dataset can have optional supporting documents: business glossary, methodology
 ### Indexing design
 - Documents are chunked at ~600–800 characters with ~100 characters overlap; preserve title, source, document id and chunk index.
 - Implement BM25 natively in Python, following the existing Gateway KnowledgeBase pattern or SQLite FTS5. No need for rank_bm25/FAISS.
-- Add a real dense embedding pass: a small local embedding model, primary candidate BAAI/bge-small-en-v1.5 via sentence-transformers; a multilingual candidate such as multilingual-e5-small is considered if Thai questions are in scope. Model is chosen by a small bake-off on the retrieval set, not by popularity.
+- Add a real dense embedding pass: an English local embedding model, primary candidate BAAI/bge-small-en-v1.5 via sentence-transformers. Multilingual embeddings are a Thai follow-up, not part of this English-first cycle. Model is chosen by a small bake-off on the retrieval set, not by popularity.
 - Store normalized embeddings in a local artifact per dataset; cosine similarity with numpy for this scale.
 - Fuse BM25 top candidates and dense top candidates with Reciprocal Rank Fusion; top-k input 20 each, final top 5. Optional lightweight reranker only if evaluation shows it is worth the latency.
 - Query-time network access is not allowed; model weights are downloaded/baked ahead of time.
@@ -157,7 +161,14 @@ Create a small retrieval set from synthetic docs we author (e.g. 15–25 documen
 2. dense only
 3. Hybrid BM25 + dense + RRF
 
-Report recall@5, MRR, expected-citation support rate and latency on a held-out question set. **Promotion rule:** hybrid becomes the default only if it improves retrieval on the held-out set without breaking citation validity; otherwise document the negative result and keep BM25.
+Report recall@5, MRR, expected-citation support rate and latency on a held-out question set. **Promotion rule (fixed before running):** hybrid becomes the default only if all of these hold on the held-out set:
+
+- recall@5 is not below BM25, and the hybrid either improves recall@5 by at least 0.03 absolute or improves MRR by at least 0.05 over BM25; OR recall improves ≥0.05 with MRR not lower;
+- expected-citation support ≥ 95% and invalid-citation rate = 0 on graded answers;
+- correct insufficient-evidence/refusal rate on unanswerable questions ≥ 90%;
+- median retrieval-only latency ≤ 500 ms (model generation excluded) for this small local corpus.
+
+If any gate fails, document the negative result and keep BM25 as default. Latency is recorded separately for all methods so a speed/quality tradeoff is visible.
 
 ## 8. Phase 3 — Code Execution Sandbox
 
@@ -186,11 +197,13 @@ The code route is for analyses that SQL cannot express cleanly. The model writes
 ## 9. Phase 4 — Distillation Fine-tuning for Qwen2.5-3B
 
 ### Why and what
-The 14B teacher is strong but slow (current live average ≈25 s/question on the local Radeon). A specialised 3B student could learn the structured SQL-plan format and domain patterns from verified teacher traces, run faster, and serve as a local fast route. This is distillation, not magic: teacher outputs are targets, and only verified traces are kept.
+The 14B teacher is strong but slow (current live average ≈25 s/question on the local Radeon). A specialised 3B student could learn the structured SQL-plan format and domain patterns from verified teacher traces and run faster. This is distillation, not magic: teacher outputs are targets, and only verified traces are kept.
+
+**This cycle delivers an evaluated experiment, not a live student serving path.** It ends with reproducible trace-generation/training/evaluation scripts, a saved LoRA adapter under ignored artifacts, and an honest report. Serving a fine-tuned 3B through llama.cpp/GGUF, routing production traffic to it, or replacing the 14B is a separate follow-up that requires its own approval and infrastructure work. No user question will be answered by the fine-tuned model during this cycle.
 
 ### Data plan
 - Create 3–4 additional deterministic synthetic tabular domains (e.g. support tickets, subscriptions, inventory plus existing retail sales).
-- Author ~30 question templates per domain → roughly 200–300 examples. Split train/dev/test **by template and domain**, not by random row, so no leakage.
+- Author ~30 question templates per domain → roughly 200–300 examples. Primary split is **by question-template family within all domains**, not by random row and not by domain: train/dev/test use disjoint template families, and every domain appears in each split. This tests new phrasing on familiar domains. The report must not claim unseen-domain transfer. An unseen-domain score can be included only as an optional diagnostic, not as the promotion gate.
 - Teacher: the existing 14B gateway model. For each training question, collect a full JSON query plan (SQL/chart/assumptions) and explanation.
 - Verify teacher traces by executing the gold/expected query or comparing executed results against held-out gold SQL; keep only correct, schema-valid and format-valid traces. Drop or log failures.
 - Base model: Hugging Face Qwen/Qwen2.5-3B-Instruct (the local .3B GGUF is inference-only and cannot be LoRA-trained directly).
@@ -203,7 +216,7 @@ Compare three systems on the untouched student test set and the existing 12-ques
 2. LoRA-distilled 3B
 3. current strong 14B (reference)
 
-Metrics: JSON format validity, SQL guard pass, execution accuracy (gold result rows), median latency, failure examples. Promotion only if the student beats the base 3B clearly and has no safety regressions. If it does not, publish that honestly and keep the 14B for SQL. A 3B route should not be default for high-stakes math/values.
+Metrics: JSON format validity, SQL guard pass, execution accuracy (gold result rows), median latency, failure examples. **Experimental success criterion (fixed before training):** LoRA-distilled 3B execution accuracy is at least **+5 percentage points absolute** over base 3B on the untouched template-held-out test set; JSON format validity is at least 95%; SQL guard pass rate is 100% among generated plans and not lower than base 3B. Safety regression (unsafe SQL passing guard) is always a failure. If the criterion is not met, publish the negative result and keep the 14B for SQL. Even on success, only the report/adapter are delivered; no traffic is routed to the student this cycle and no claim is made for high-stakes math/values.
 
 ### Risks
 - Windows/ROCm PEFT may need adaptation; bitsandbytes is absent.
