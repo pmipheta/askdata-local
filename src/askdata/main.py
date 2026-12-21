@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
+from .agent import AgentService
 from .config import Settings
 from .llm import ChatClient, GatewayLLMClient
 from .service import AskError, AskService, ConversationStore
@@ -51,11 +52,13 @@ def create_app(
     llm: ChatClient | None = None,
     store: DatasetStore | None = None,
     service: AskService | None = None,
+    agent_service: AgentService | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     store = store or DatasetStore(settings)
     llm = llm or GatewayLLMClient(settings.gateway_base_url, settings.model, settings.llm_timeout_s)
     service = service or AskService(store, llm, settings, ConversationStore(settings.max_history_turns))
+    agent_service = agent_service or AgentService(service, settings=settings)
 
     app = FastAPI(
         title="AskData Local",
@@ -65,6 +68,7 @@ def create_app(
     app.state.settings = settings
     app.state.store = store
     app.state.service = service
+    app.state.agent_service = agent_service
 
     @app.get("/", include_in_schema=False)
     async def index() -> FileResponse:
@@ -123,7 +127,7 @@ def create_app(
     @app.post("/api/datasets/{dataset_id}/ask")
     async def ask(dataset_id: str, payload: AskRequest) -> dict[str, Any]:
         try:
-            return service.ask(dataset_id, payload.question, payload.conversation_id)
+            return agent_service.ask(dataset_id, payload.question, payload.conversation_id)
         except DatasetError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except AskError as exc:
