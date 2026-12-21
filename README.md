@@ -15,7 +15,7 @@ AskData now routes questions through **Grounded Auto** and adds two new tools be
 - **Reports:** reports/router_metrics.json, reports/retrieval_metrics.json, reports/rag_answer_metrics.json, reports/distill_metrics.json, reports/distill_trace_report.json.
 - Full write-up: [docs/AGENTIC_ANALYST.md](docs/AGENTIC_ANALYST.md).
 
-Requires optional local embeddings: install with pip install -e ".[dev,rag]". Docker Desktop must be running and the sandbox image built for the code route. The UI keeps working if they are unavailable: the route honestly asks for clarification.
+Requires optional local embeddings: install with pip install -e ".[dev,rag]". Docker Desktop must be running and the sandbox image built for the code route. If Docker/image is unavailable the code route asks for clarification; if documents are missing the docs route asks for clarification. An embedding-model outage currently returns an actionable error rather than silently inventing an answer.
 
 ![AskData Local browser UI](docs/screenshots/app.png)
 
