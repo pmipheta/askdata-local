@@ -1,0 +1,64 @@
+{"id": "dev-sql-001", "text": "Break down revenue by region.", "label": "sql", "template_family": "sql_dev_1", "split": "dev"}
+{"id": "dev-sql-002", "text": "Break down units by category.", "label": "sql", "template_family": "sql_dev_1", "split": "dev"}
+{"id": "dev-sql-003", "text": "Break down order_value by customer_segment.", "label": "sql", "template_family": "sql_dev_1", "split": "dev"}
+{"id": "dev-sql-004", "text": "Break down discount_amount by channel.", "label": "sql", "template_family": "sql_dev_1", "split": "dev"}
+{"id": "dev-sql-005", "text": "Give me the count of tickets for each channel.", "label": "sql", "template_family": "sql_dev_2", "split": "dev"}
+{"id": "dev-sql-006", "text": "Give me the count of orders for each region.", "label": "sql", "template_family": "sql_dev_2", "split": "dev"}
+{"id": "dev-sql-007", "text": "Give me the count of customers for each category.", "label": "sql", "template_family": "sql_dev_2", "split": "dev"}
+{"id": "dev-sql-008", "text": "Give me the count of products for each customer_segment.", "label": "sql", "template_family": "sql_dev_2", "split": "dev"}
+{"id": "dev-sql-009", "text": "Which customer_segment has the most products?", "label": "sql", "template_family": "sql_dev_3", "split": "dev"}
+{"id": "dev-sql-010", "text": "Which channel has the most tickets?", "label": "sql", "template_family": "sql_dev_3", "split": "dev"}
+{"id": "dev-sql-011", "text": "Which region has the most orders?", "label": "sql", "template_family": "sql_dev_3", "split": "dev"}
+{"id": "dev-sql-012", "text": "Which category has the most customers?", "label": "sql", "template_family": "sql_dev_3", "split": "dev"}
+{"id": "dev-sql-013", "text": "Rank category by total shipping_cost.", "label": "sql", "template_family": "sql_dev_4", "split": "dev"}
+{"id": "dev-sql-014", "text": "Rank customer_segment by total revenue.", "label": "sql", "template_family": "sql_dev_4", "split": "dev"}
+{"id": "dev-sql-015", "text": "Rank channel by total units.", "label": "sql", "template_family": "sql_dev_4", "split": "dev"}
+{"id": "dev-sql-016", "text": "Rank region by total order_value.", "label": "sql", "template_family": "sql_dev_4", "split": "dev"}
+{"id": "dev-docs-017", "text": "In the uploaded notes, how should I interpret net revenue?", "label": "docs", "template_family": "docs_dev_1", "split": "dev"}
+{"id": "dev-docs-018", "text": "In the uploaded notes, how should I interpret active customer?", "label": "docs", "template_family": "docs_dev_1", "split": "dev"}
+{"id": "dev-docs-019", "text": "In the uploaded notes, how should I interpret fulfilled order?", "label": "docs", "template_family": "docs_dev_1", "split": "dev"}
+{"id": "dev-docs-020", "text": "In the uploaded notes, how should I interpret gross margin?", "label": "docs", "template_family": "docs_dev_1", "split": "dev"}
+{"id": "dev-docs-021", "text": "What is the official definition of gross margin?", "label": "docs", "template_family": "docs_dev_2", "split": "dev"}
+{"id": "dev-docs-022", "text": "What is the official definition of conversion rate?", "label": "docs", "template_family": "docs_dev_2", "split": "dev"}
+{"id": "dev-docs-023", "text": "What is the official definition of net sales?", "label": "docs", "template_family": "docs_dev_2", "split": "dev"}
+{"id": "dev-docs-024", "text": "What is the official definition of revenue?", "label": "docs", "template_family": "docs_dev_2", "split": "dev"}
+{"id": "dev-docs-025", "text": "Tell me what the handbook says about late delivery.", "label": "docs", "template_family": "docs_dev_3", "split": "dev"}
+{"id": "dev-docs-026", "text": "Tell me what the handbook says about duplicate order.", "label": "docs", "template_family": "docs_dev_3", "split": "dev"}
+{"id": "dev-docs-027", "text": "Tell me what the handbook says about subscription cancellation.", "label": "docs", "template_family": "docs_dev_3", "split": "dev"}
+{"id": "dev-docs-028", "text": "Tell me what the handbook says about chargeback.", "label": "docs", "template_family": "docs_dev_3", "split": "dev"}
+{"id": "dev-docs-029", "text": "Is there a written rule about deleting inactive customers?", "label": "docs", "template_family": "docs_dev_4", "split": "dev"}
+{"id": "dev-docs-030", "text": "Is there a written rule about refunding an order?", "label": "docs", "template_family": "docs_dev_4", "split": "dev"}
+{"id": "dev-docs-031", "text": "Is there a written rule about cancelling a subscription?", "label": "docs", "template_family": "docs_dev_4", "split": "dev"}
+{"id": "dev-docs-032", "text": "Is there a written rule about counting a returned item?", "label": "docs", "template_family": "docs_dev_4", "split": "dev"}
+{"id": "dev-code-033", "text": "Compute the correlation matrix for all numeric columns in this using Python.", "label": "code", "template_family": "code_dev_1", "split": "dev"}
+{"id": "dev-code-034", "text": "Compute the correlation matrix for all numeric columns in the data using Python.", "label": "code", "template_family": "code_dev_1", "split": "dev"}
+{"id": "dev-code-035", "text": "Compute the correlation matrix for all numeric columns in the numbers using Python.", "label": "code", "template_family": "code_dev_1", "split": "dev"}
+{"id": "dev-code-036", "text": "Compute the correlation matrix for all numeric columns in this dataset using Python.", "label": "code", "template_family": "code_dev_1", "split": "dev"}
+{"id": "dev-code-037", "text": "Fit a simple linear regression with scikit-learn on discount_amount and report R-squared.", "label": "code", "template_family": "code_dev_2", "split": "dev"}
+{"id": "dev-code-038", "text": "Fit a simple linear regression with scikit-learn on shipping_cost and report R-squared.", "label": "code", "template_family": "code_dev_2", "split": "dev"}
+{"id": "dev-code-039", "text": "Fit a simple linear regression with scikit-learn on revenue and report R-squared.", "label": "code", "template_family": "code_dev_2", "split": "dev"}
+{"id": "dev-code-040", "text": "Fit a simple linear regression with scikit-learn on units and report R-squared.", "label": "code", "template_family": "code_dev_2", "split": "dev"}
+{"id": "dev-code-041", "text": "Apply a custom function to every row of the numbers and return the result with pandas.", "label": "code", "template_family": "code_dev_3", "split": "dev"}
+{"id": "dev-code-042", "text": "Apply a custom function to every row of this dataset and return the result with pandas.", "label": "code", "template_family": "code_dev_3", "split": "dev"}
+{"id": "dev-code-043", "text": "Apply a custom function to every row of this and return the result with pandas.", "label": "code", "template_family": "code_dev_3", "split": "dev"}
+{"id": "dev-code-044", "text": "Apply a custom function to every row of the data and return the result with pandas.", "label": "code", "template_family": "code_dev_3", "split": "dev"}
+{"id": "dev-code-045", "text": "Use numpy to calculate the 95th percentile of shipping_cost.", "label": "code", "template_family": "code_dev_4", "split": "dev"}
+{"id": "dev-code-046", "text": "Use numpy to calculate the 95th percentile of revenue.", "label": "code", "template_family": "code_dev_4", "split": "dev"}
+{"id": "dev-code-047", "text": "Use numpy to calculate the 95th percentile of units.", "label": "code", "template_family": "code_dev_4", "split": "dev"}
+{"id": "dev-code-048", "text": "Use numpy to calculate the 95th percentile of order_value.", "label": "code", "template_family": "code_dev_4", "split": "dev"}
+{"id": "dev-clarify-049", "text": "Explain this to me.", "label": "clarify", "template_family": "clarify_dev_1", "split": "dev"}
+{"id": "dev-clarify-050", "text": "Explain the data to me.", "label": "clarify", "template_family": "clarify_dev_1", "split": "dev"}
+{"id": "dev-clarify-051", "text": "Explain the numbers to me.", "label": "clarify", "template_family": "clarify_dev_1", "split": "dev"}
+{"id": "dev-clarify-052", "text": "Explain this dataset to me.", "label": "clarify", "template_family": "clarify_dev_1", "split": "dev"}
+{"id": "dev-clarify-053", "text": "Is this dataset okay?", "label": "clarify", "template_family": "clarify_dev_2", "split": "dev"}
+{"id": "dev-clarify-054", "text": "Is this okay?", "label": "clarify", "template_family": "clarify_dev_2", "split": "dev"}
+{"id": "dev-clarify-055", "text": "Is the data okay?", "label": "clarify", "template_family": "clarify_dev_2", "split": "dev"}
+{"id": "dev-clarify-056", "text": "Is the numbers okay?", "label": "clarify", "template_family": "clarify_dev_2", "split": "dev"}
+{"id": "dev-clarify-057", "text": "Give me recommendations about the numbers.", "label": "clarify", "template_family": "clarify_dev_3", "split": "dev"}
+{"id": "dev-clarify-058", "text": "Give me recommendations about this dataset.", "label": "clarify", "template_family": "clarify_dev_3", "split": "dev"}
+{"id": "dev-clarify-059", "text": "Give me recommendations about this.", "label": "clarify", "template_family": "clarify_dev_3", "split": "dev"}
+{"id": "dev-clarify-060", "text": "Give me recommendations about the data.", "label": "clarify", "template_family": "clarify_dev_3", "split": "dev"}
+{"id": "dev-clarify-061", "text": "Find the problem in the data.", "label": "clarify", "template_family": "clarify_dev_4", "split": "dev"}
+{"id": "dev-clarify-062", "text": "Find the problem in the numbers.", "label": "clarify", "template_family": "clarify_dev_4", "split": "dev"}
+{"id": "dev-clarify-063", "text": "Find the problem in this dataset.", "label": "clarify", "template_family": "clarify_dev_4", "split": "dev"}
+{"id": "dev-clarify-064", "text": "Find the problem in this.", "label": "clarify", "template_family": "clarify_dev_4", "split": "dev"}

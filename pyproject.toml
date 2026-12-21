@@ -16,6 +16,7 @@ dependencies = [
   "pydantic>=2",
   "sqlglot>=25",
   "pandas>=2.2",
+  "scikit-learn>=1.5",
 ]
 
 [project.optional-dependencies]

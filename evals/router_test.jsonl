@@ -1,0 +1,64 @@
+{"id": "test-sql-001", "text": "Could you show revenue grouped by region?", "label": "sql", "template_family": "sql_test_1", "split": "test"}
+{"id": "test-sql-002", "text": "Could you show units grouped by category?", "label": "sql", "template_family": "sql_test_1", "split": "test"}
+{"id": "test-sql-003", "text": "Could you show order_value grouped by customer_segment?", "label": "sql", "template_family": "sql_test_1", "split": "test"}
+{"id": "test-sql-004", "text": "Could you show discount_amount grouped by channel?", "label": "sql", "template_family": "sql_test_1", "split": "test"}
+{"id": "test-sql-005", "text": "Find the channel with the largest share of discount_amount.", "label": "sql", "template_family": "sql_test_2", "split": "test"}
+{"id": "test-sql-006", "text": "Find the region with the largest share of shipping_cost.", "label": "sql", "template_family": "sql_test_2", "split": "test"}
+{"id": "test-sql-007", "text": "Find the category with the largest share of revenue.", "label": "sql", "template_family": "sql_test_2", "split": "test"}
+{"id": "test-sql-008", "text": "Find the customer_segment with the largest share of units.", "label": "sql", "template_family": "sql_test_2", "split": "test"}
+{"id": "test-sql-009", "text": "How many rows have customer_segment equal to Electronics?", "label": "sql", "template_family": "sql_test_3", "split": "test"}
+{"id": "test-sql-010", "text": "How many rows have channel equal to North?", "label": "sql", "template_family": "sql_test_3", "split": "test"}
+{"id": "test-sql-011", "text": "How many rows have region equal to South?", "label": "sql", "template_family": "sql_test_3", "split": "test"}
+{"id": "test-sql-012", "text": "How many rows have category equal to Enterprise?", "label": "sql", "template_family": "sql_test_3", "split": "test"}
+{"id": "test-sql-013", "text": "What does shipping_cost look like by category for 2024?", "label": "sql", "template_family": "sql_test_4", "split": "test"}
+{"id": "test-sql-014", "text": "What does revenue look like by customer_segment for Q1?", "label": "sql", "template_family": "sql_test_4", "split": "test"}
+{"id": "test-sql-015", "text": "What does units look like by channel for Q2?", "label": "sql", "template_family": "sql_test_4", "split": "test"}
+{"id": "test-sql-016", "text": "What does order_value look like by region for March 2024?", "label": "sql", "template_family": "sql_test_4", "split": "test"}
+{"id": "test-docs-017", "text": "What exactly is meant by net revenue here?", "label": "docs", "template_family": "docs_test_1", "split": "test"}
+{"id": "test-docs-018", "text": "What exactly is meant by active customer here?", "label": "docs", "template_family": "docs_test_1", "split": "test"}
+{"id": "test-docs-019", "text": "What exactly is meant by fulfilled order here?", "label": "docs", "template_family": "docs_test_1", "split": "test"}
+{"id": "test-docs-020", "text": "What exactly is meant by gross margin here?", "label": "docs", "template_family": "docs_test_1", "split": "test"}
+{"id": "test-docs-021", "text": "According to our notes, how should gross margin be measured?", "label": "docs", "template_family": "docs_test_2", "split": "test"}
+{"id": "test-docs-022", "text": "According to our notes, how should conversion rate be measured?", "label": "docs", "template_family": "docs_test_2", "split": "test"}
+{"id": "test-docs-023", "text": "According to our notes, how should net sales be measured?", "label": "docs", "template_family": "docs_test_2", "split": "test"}
+{"id": "test-docs-024", "text": "According to our notes, how should revenue be measured?", "label": "docs", "template_family": "docs_test_2", "split": "test"}
+{"id": "test-docs-025", "text": "Quote the policy that covers late delivery.", "label": "docs", "template_family": "docs_test_3", "split": "test"}
+{"id": "test-docs-026", "text": "Quote the policy that covers duplicate order.", "label": "docs", "template_family": "docs_test_3", "split": "test"}
+{"id": "test-docs-027", "text": "Quote the policy that covers subscription cancellation.", "label": "docs", "template_family": "docs_test_3", "split": "test"}
+{"id": "test-docs-028", "text": "Quote the policy that covers chargeback.", "label": "docs", "template_family": "docs_test_3", "split": "test"}
+{"id": "test-docs-029", "text": "Where can I find the documented definition of churn?", "label": "docs", "template_family": "docs_test_4", "split": "test"}
+{"id": "test-docs-030", "text": "Where can I find the documented definition of net revenue?", "label": "docs", "template_family": "docs_test_4", "split": "test"}
+{"id": "test-docs-031", "text": "Where can I find the documented definition of active customer?", "label": "docs", "template_family": "docs_test_4", "split": "test"}
+{"id": "test-docs-032", "text": "Where can I find the documented definition of fulfilled order?", "label": "docs", "template_family": "docs_test_4", "split": "test"}
+{"id": "test-code-033", "text": "Perform a t-test between North and S groups using Python.", "label": "code", "template_family": "code_test_1", "split": "test"}
+{"id": "test-code-034", "text": "Perform a t-test between South and o groups using Python.", "label": "code", "template_family": "code_test_1", "split": "test"}
+{"id": "test-code-035", "text": "Perform a t-test between Enterprise and u groups using Python.", "label": "code", "template_family": "code_test_1", "split": "test"}
+{"id": "test-code-036", "text": "Perform a t-test between Online and t groups using Python.", "label": "code", "template_family": "code_test_1", "split": "test"}
+{"id": "test-code-037", "text": "Write a script that computes the Sharpe ratio from discount_amount.", "label": "code", "template_family": "code_test_2", "split": "test"}
+{"id": "test-code-038", "text": "Write a script that computes the Sharpe ratio from shipping_cost.", "label": "code", "template_family": "code_test_2", "split": "test"}
+{"id": "test-code-039", "text": "Write a script that computes the Sharpe ratio from revenue.", "label": "code", "template_family": "code_test_2", "split": "test"}
+{"id": "test-code-040", "text": "Write a script that computes the Sharpe ratio from units.", "label": "code", "template_family": "code_test_2", "split": "test"}
+{"id": "test-code-041", "text": "Run a Monte Carlo simulation on units in Python.", "label": "code", "template_family": "code_test_3", "split": "test"}
+{"id": "test-code-042", "text": "Run a Monte Carlo simulation on order_value in Python.", "label": "code", "template_family": "code_test_3", "split": "test"}
+{"id": "test-code-043", "text": "Run a Monte Carlo simulation on discount_amount in Python.", "label": "code", "template_family": "code_test_3", "split": "test"}
+{"id": "test-code-044", "text": "Run a Monte Carlo simulation on shipping_cost in Python.", "label": "code", "template_family": "code_test_3", "split": "test"}
+{"id": "test-code-045", "text": "Implement K-means clustering on category with a custom script.", "label": "code", "template_family": "code_test_4", "split": "test"}
+{"id": "test-code-046", "text": "Implement K-means clustering on customer_segment with a custom script.", "label": "code", "template_family": "code_test_4", "split": "test"}
+{"id": "test-code-047", "text": "Implement K-means clustering on channel with a custom script.", "label": "code", "template_family": "code_test_4", "split": "test"}
+{"id": "test-code-048", "text": "Implement K-means clustering on region with a custom script.", "label": "code", "template_family": "code_test_4", "split": "test"}
+{"id": "test-clarify-049", "text": "Make this better.", "label": "clarify", "template_family": "clarify_test_1", "split": "test"}
+{"id": "test-clarify-050", "text": "Make the data better.", "label": "clarify", "template_family": "clarify_test_1", "split": "test"}
+{"id": "test-clarify-051", "text": "Make the numbers better.", "label": "clarify", "template_family": "clarify_test_1", "split": "test"}
+{"id": "test-clarify-052", "text": "Make this dataset better.", "label": "clarify", "template_family": "clarify_test_1", "split": "test"}
+{"id": "test-clarify-053", "text": "What is your opinion on this dataset?", "label": "clarify", "template_family": "clarify_test_2", "split": "test"}
+{"id": "test-clarify-054", "text": "What is your opinion on this?", "label": "clarify", "template_family": "clarify_test_2", "split": "test"}
+{"id": "test-clarify-055", "text": "What is your opinion on the data?", "label": "clarify", "template_family": "clarify_test_2", "split": "test"}
+{"id": "test-clarify-056", "text": "What is your opinion on the numbers?", "label": "clarify", "template_family": "clarify_test_2", "split": "test"}
+{"id": "test-clarify-057", "text": "Any thoughts about the numbers?", "label": "clarify", "template_family": "clarify_test_3", "split": "test"}
+{"id": "test-clarify-058", "text": "Any thoughts about this dataset?", "label": "clarify", "template_family": "clarify_test_3", "split": "test"}
+{"id": "test-clarify-059", "text": "Any thoughts about this?", "label": "clarify", "template_family": "clarify_test_3", "split": "test"}
+{"id": "test-clarify-060", "text": "Any thoughts about the data?", "label": "clarify", "template_family": "clarify_test_3", "split": "test"}
+{"id": "test-clarify-061", "text": "Should I be worried about the data?", "label": "clarify", "template_family": "clarify_test_4", "split": "test"}
+{"id": "test-clarify-062", "text": "Should I be worried about the numbers?", "label": "clarify", "template_family": "clarify_test_4", "split": "test"}
+{"id": "test-clarify-063", "text": "Should I be worried about this dataset?", "label": "clarify", "template_family": "clarify_test_4", "split": "test"}
+{"id": "test-clarify-064", "text": "Should I be worried about this?", "label": "clarify", "template_family": "clarify_test_4", "split": "test"}
