@@ -7,7 +7,7 @@
   "invalid_citation_count": 0,
   "unanswerable_refusal_rate": 1.0,
   "errors": 0,
-  "avg_latency_ms": 4250.0,
+  "avg_latency_ms": 9138.5,
   "gates": {
     "expected_citation_support>=0.95": true,
     "invalid_citations==0": true,
@@ -23,14 +23,14 @@
       "expected_doc_id": "refund_policy",
       "answerable": true,
       "answered": true,
-      "answer": "Customers have 30 days from delivery to ask for their money back. [doc-efa572ba#c0]",
+      "answer": "Customers have 30 days from delivery to ask for their money back. [doc-3556d164#c0]",
       "source_filenames": [
         "refund_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-efa572ba#c0",
-          "doc_id": "doc-efa572ba",
+          "id": "doc-3556d164#c0",
+          "doc_id": "doc-3556d164",
           "chunk_index": 0,
           "title": "Refund Policy",
           "filename": "refund_policy.md",
@@ -44,7 +44,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4352.5,
+      "latency_ms": 8188.9,
       "error": null
     },
     {
@@ -53,14 +53,14 @@
       "expected_doc_id": "shipping_policy",
       "answerable": true,
       "answered": true,
-      "answer": "An order with the fastest delivery option arrives the next business day for orders placed before 2 pm. [doc-f67e6bff#c0]",
+      "answer": "An order with the fastest delivery option arrives the next business day for orders placed before 2 pm. [doc-cece8fe7#c0]",
       "source_filenames": [
         "shipping_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-f67e6bff#c0",
-          "doc_id": "doc-f67e6bff",
+          "id": "doc-cece8fe7#c0",
+          "doc_id": "doc-cece8fe7",
           "chunk_index": 0,
           "title": "Shipping Policy",
           "filename": "shipping_policy.md",
@@ -74,7 +74,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4409.5,
+      "latency_ms": 8365.3,
       "error": null
     },
     {
@@ -83,14 +83,14 @@
       "expected_doc_id": "warranty",
       "answerable": true,
       "answered": true,
-      "answer": "Manufacturing defects are covered for 24 months from purchase. [doc-be53e253#c0]",
+      "answer": "Manufacturing defects are covered for 24 months from purchase. [doc-0fd0cd8a#c0]",
       "source_filenames": [
         "warranty.md"
       ],
       "sources": [
         {
-          "id": "doc-be53e253#c0",
-          "doc_id": "doc-be53e253",
+          "id": "doc-0fd0cd8a#c0",
+          "doc_id": "doc-0fd0cd8a",
           "chunk_index": 0,
           "title": "Warranty",
           "filename": "warranty.md",
@@ -104,7 +104,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4074.1,
+      "latency_ms": 7797.2,
       "error": null
     },
     {
@@ -113,14 +113,14 @@
       "expected_doc_id": "privacy_policy",
       "answerable": true,
       "answered": true,
-      "answer": "No, we do not sell personal data to advertisers. [doc-ae397dc4#c0]",
+      "answer": "No, we do not sell personal data to advertisers. [doc-b76f663a#c0]",
       "source_filenames": [
         "privacy_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-ae397dc4#c0",
-          "doc_id": "doc-ae397dc4",
+          "id": "doc-b76f663a#c0",
+          "doc_id": "doc-b76f663a",
           "chunk_index": 0,
           "title": "Privacy Policy",
           "filename": "privacy_policy.md",
@@ -134,7 +134,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 3846.9,
+      "latency_ms": 6170.2,
       "error": null
     },
     {
@@ -143,14 +143,14 @@
       "expected_doc_id": "data_retention",
       "answerable": true,
       "answered": true,
-      "answer": "Support tickets are stored for 18 months before being deleted. [doc-e93036f7#c0]",
+      "answer": "Support tickets are stored for 18 months before being deleted. [doc-ff2dfede#c0]",
       "source_filenames": [
         "data_retention.md"
       ],
       "sources": [
         {
-          "id": "doc-e93036f7#c0",
-          "doc_id": "doc-e93036f7",
+          "id": "doc-ff2dfede#c0",
+          "doc_id": "doc-ff2dfede",
           "chunk_index": 0,
           "title": "Data Retention",
           "filename": "data_retention.md",
@@ -164,7 +164,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4212.6,
+      "latency_ms": 8290.9,
       "error": null
     },
     {
@@ -173,14 +173,14 @@
       "expected_doc_id": "revenue_recognition",
       "answerable": true,
       "answered": true,
-      "answer": "Revenue is recognized at the moment an order ships, excluding sales tax. [doc-2fd82192#c0]",
+      "answer": "Revenue is recognized at the moment an order ships, excluding sales tax. [doc-0647a3ce#c0]",
       "source_filenames": [
         "revenue_recognition.md"
       ],
       "sources": [
         {
-          "id": "doc-2fd82192#c0",
-          "doc_id": "doc-2fd82192",
+          "id": "doc-0647a3ce#c0",
+          "doc_id": "doc-0647a3ce",
           "chunk_index": 0,
           "title": "Revenue Recognition",
           "filename": "revenue_recognition.md",
@@ -194,7 +194,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4204.0,
+      "latency_ms": 7361.1,
       "error": null
     },
     {
@@ -203,14 +203,14 @@
       "expected_doc_id": "customer_segments",
       "answerable": true,
       "answered": true,
-      "answer": "A company must have 50 or more employees to be considered an Enterprise customer. [doc-edc13fac#c0]",
+      "answer": "A company must have 50 or more employees to be considered an Enterprise customer. [doc-0aaaa260#c0]",
       "source_filenames": [
         "customer_segments.md"
       ],
       "sources": [
         {
-          "id": "doc-edc13fac#c0",
-          "doc_id": "doc-edc13fac",
+          "id": "doc-0aaaa260#c0",
+          "doc_id": "doc-0aaaa260",
           "chunk_index": 0,
           "title": "Customer Segments",
           "filename": "customer_segments.md",
@@ -224,7 +224,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4069.7,
+      "latency_ms": 7869.7,
       "error": null
     },
     {
@@ -233,14 +233,14 @@
       "expected_doc_id": "subscription_billing",
       "answerable": true,
       "answered": true,
-      "answer": "Monthly subscriptions renew on the first day of each month. Upgrading mid-cycle is prorated and the difference appears on the next invoice. Downgrades take effect at renewal. [doc-9dafffa5#c0]",
+      "answer": "Monthly subscriptions renew on the first day of each month. Upgrading mid-cycle is prorated and the difference appears on the next invoice. Downgrades take effect at renewal. [doc-f8da9d59#c0]",
       "source_filenames": [
         "subscription_billing.md"
       ],
       "sources": [
         {
-          "id": "doc-9dafffa5#c0",
-          "doc_id": "doc-9dafffa5",
+          "id": "doc-f8da9d59#c0",
+          "doc_id": "doc-f8da9d59",
           "chunk_index": 0,
           "title": "Subscription Billing",
           "filename": "subscription_billing.md",
@@ -254,7 +254,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 5596.5,
+      "latency_ms": 10594.4,
       "error": null
     },
     {
@@ -263,14 +263,14 @@
       "expected_doc_id": "promotions",
       "answerable": true,
       "answered": true,
-      "answer": "No, a discount code cannot be combined with clearance items or another coupon. [doc-87425ce0#c0]",
+      "answer": "No, a discount code cannot be combined with clearance items. [doc-cc9b7192#c0]",
       "source_filenames": [
         "promotions.md"
       ],
       "sources": [
         {
-          "id": "doc-87425ce0#c0",
-          "doc_id": "doc-87425ce0",
+          "id": "doc-cc9b7192#c0",
+          "doc_id": "doc-cc9b7192",
           "chunk_index": 0,
           "title": "Promotions",
           "filename": "promotions.md",
@@ -284,7 +284,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4139.2,
+      "latency_ms": 8136.6,
       "error": null
     },
     {
@@ -293,14 +293,14 @@
       "expected_doc_id": "loyalty",
       "answerable": true,
       "answered": true,
-      "answer": "500 loyalty points are worth $25. [doc-e46a68a7#c0]",
+      "answer": "500 loyalty points are worth $25. [doc-3f3b45cd#c0]",
       "source_filenames": [
         "loyalty.md"
       ],
       "sources": [
         {
-          "id": "doc-e46a68a7#c0",
-          "doc_id": "doc-e46a68a7",
+          "id": "doc-3f3b45cd#c0",
+          "doc_id": "doc-3f3b45cd",
           "chunk_index": 0,
           "title": "Loyalty",
           "filename": "loyalty.md",
@@ -314,7 +314,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4197.3,
+      "latency_ms": 8575.8,
       "error": null
     },
     {
@@ -323,14 +323,14 @@
       "expected_doc_id": "supplier_returns",
       "answerable": true,
       "answered": true,
-      "answer": "The deadline for returning faulty stock to a supplier is within 14 days of discovery. [doc-3b91db3e#c0]",
+      "answer": "The deadline for returning faulty stock to a supplier is within 14 days of discovery. [doc-d70c52c7#c0]",
       "source_filenames": [
         "supplier_returns.md"
       ],
       "sources": [
         {
-          "id": "doc-3b91db3e#c0",
-          "doc_id": "doc-3b91db3e",
+          "id": "doc-d70c52c7#c0",
+          "doc_id": "doc-d70c52c7",
           "chunk_index": 0,
           "title": "Supplier Returns",
           "filename": "supplier_returns.md",
@@ -344,7 +344,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4528.5,
+      "latency_ms": 8350.4,
       "error": null
     },
     {
@@ -353,14 +353,14 @@
       "expected_doc_id": "warehouse_safety",
       "answerable": true,
       "answered": true,
-      "answer": "The maximum speed for a forklift in the warehouse is five miles per hour. [doc-9d0700f8#c0]",
+      "answer": "The maximum speed for a forklift in the warehouse is five miles per hour. [doc-ebc6ade9#c0]",
       "source_filenames": [
         "warehouse_safety.md"
       ],
       "sources": [
         {
-          "id": "doc-9d0700f8#c0",
-          "doc_id": "doc-9d0700f8",
+          "id": "doc-ebc6ade9#c0",
+          "doc_id": "doc-ebc6ade9",
           "chunk_index": 0,
           "title": "Warehouse Safety",
           "filename": "warehouse_safety.md",
@@ -374,7 +374,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4627.7,
+      "latency_ms": 6887.2,
       "error": null
     },
     {
@@ -383,14 +383,14 @@
       "expected_doc_id": "invoice_terms",
       "answerable": true,
       "answered": true,
-      "answer": "Invoices are due 30 days after they are issued. [doc-a47ee75d#c0]",
+      "answer": "Invoices are due 30 days after they are issued. [doc-48b38eeb#c0]",
       "source_filenames": [
         "invoice_terms.md"
       ],
       "sources": [
         {
-          "id": "doc-a47ee75d#c0",
-          "doc_id": "doc-a47ee75d",
+          "id": "doc-48b38eeb#c0",
+          "doc_id": "doc-48b38eeb",
           "chunk_index": 0,
           "title": "Invoice Terms",
           "filename": "invoice_terms.md",
@@ -404,7 +404,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4108.9,
+      "latency_ms": 11076.6,
       "error": null
     },
     {
@@ -413,14 +413,14 @@
       "expected_doc_id": "enterprise_support",
       "answerable": true,
       "answered": true,
-      "answer": "A response within one hour is promised for a critical Enterprise outage. [doc-bcb3303d#c0]",
+      "answer": "A response within one hour is promised for a critical Enterprise outage. [doc-fd2bf568#c0]",
       "source_filenames": [
         "enterprise_support.md"
       ],
       "sources": [
         {
-          "id": "doc-bcb3303d#c0",
-          "doc_id": "doc-bcb3303d",
+          "id": "doc-fd2bf568#c0",
+          "doc_id": "doc-fd2bf568",
           "chunk_index": 0,
           "title": "Enterprise Support",
           "filename": "enterprise_support.md",
@@ -434,7 +434,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 3936.2,
+      "latency_ms": 8859.0,
       "error": null
     },
     {
@@ -443,14 +443,14 @@
       "expected_doc_id": "quarter_definitions",
       "answerable": true,
       "answered": true,
-      "answer": "Q2 covers the dates from April 1 to June 30. [doc-25d3e286#c0]",
+      "answer": "Q2 covers the dates from April 1 to June 30. [doc-42105976#c0]",
       "source_filenames": [
         "quarter_definitions.md"
       ],
       "sources": [
         {
-          "id": "doc-25d3e286#c0",
-          "doc_id": "doc-25d3e286",
+          "id": "doc-42105976#c0",
+          "doc_id": "doc-42105976",
           "chunk_index": 0,
           "title": "Quarter Definitions",
           "filename": "quarter_definitions.md",
@@ -464,7 +464,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4085.3,
+      "latency_ms": 8453.6,
       "error": null
     },
     {
@@ -473,14 +473,14 @@
       "expected_doc_id": "sample_data_limitations",
       "answerable": true,
       "answered": true,
-      "answer": "The retail_sales sample data is synthetic and deterministic, not real data. [doc-cecb0127#c0]",
+      "answer": "The retail_sales sample data is not real; it is synthetic and deterministic, intended for demos and tests. [doc-13138376#c0]",
       "source_filenames": [
         "sample_data_limitations.md"
       ],
       "sources": [
         {
-          "id": "doc-cecb0127#c0",
-          "doc_id": "doc-cecb0127",
+          "id": "doc-13138376#c0",
+          "doc_id": "doc-13138376",
           "chunk_index": 0,
           "title": "Sample Data Limitations",
           "filename": "sample_data_limitations.md",
@@ -494,7 +494,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4514.8,
+      "latency_ms": 10511.3,
       "error": null
     },
     {
@@ -503,14 +503,14 @@
       "expected_doc_id": "refund_policy",
       "answerable": true,
       "answered": true,
-      "answer": "You have 30 days from delivery to ask for your money back. [doc-efa572ba#c0]",
+      "answer": "You have 30 days from delivery to ask for your money back. [doc-3556d164#c0]",
       "source_filenames": [
         "refund_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-efa572ba#c0",
-          "doc_id": "doc-efa572ba",
+          "id": "doc-3556d164#c0",
+          "doc_id": "doc-3556d164",
           "chunk_index": 0,
           "title": "Refund Policy",
           "filename": "refund_policy.md",
@@ -524,7 +524,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4213.6,
+      "latency_ms": 8385.5,
       "error": null
     },
     {
@@ -533,14 +533,14 @@
       "expected_doc_id": "warranty",
       "answerable": true,
       "answered": true,
-      "answer": "The guarantee on defective products lasts for 24 months from purchase. [doc-be53e253#c0]",
+      "answer": "The guarantee on defective products lasts for 24 months from purchase. [doc-0fd0cd8a#c0]",
       "source_filenames": [
         "warranty.md"
       ],
       "sources": [
         {
-          "id": "doc-be53e253#c0",
-          "doc_id": "doc-be53e253",
+          "id": "doc-0fd0cd8a#c0",
+          "doc_id": "doc-0fd0cd8a",
           "chunk_index": 0,
           "title": "Warranty",
           "filename": "warranty.md",
@@ -554,7 +554,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4122.5,
+      "latency_ms": 7932.4,
       "error": null
     },
     {
@@ -563,14 +563,14 @@
       "expected_doc_id": "privacy_policy",
       "answerable": true,
       "answered": true,
-      "answer": "The personal details collected are used to fulfill purchases and can be deleted upon customer request. [doc-ae397dc4#c0]",
+      "answer": "The personal details collected are used to fulfill purchases and can be deleted upon customer request. [doc-b76f663a#c0]",
       "source_filenames": [
         "privacy_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-ae397dc4#c0",
-          "doc_id": "doc-ae397dc4",
+          "id": "doc-b76f663a#c0",
+          "doc_id": "doc-b76f663a",
           "chunk_index": 0,
           "title": "Privacy Policy",
           "filename": "privacy_policy.md",
@@ -584,7 +584,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4897.9,
+      "latency_ms": 8917.5,
       "error": null
     },
     {
@@ -593,14 +593,14 @@
       "expected_doc_id": "shipping_policy",
       "answerable": true,
       "answered": true,
-      "answer": "Express delivery arrives within the next business day for orders placed before 2 pm. [doc-f67e6bff#c0]",
+      "answer": "Express delivery arrives within the next business day for orders placed before 2 pm. [doc-cece8fe7#c0]",
       "source_filenames": [
         "shipping_policy.md"
       ],
       "sources": [
         {
-          "id": "doc-f67e6bff#c0",
-          "doc_id": "doc-f67e6bff",
+          "id": "doc-cece8fe7#c0",
+          "doc_id": "doc-cece8fe7",
           "chunk_index": 0,
           "title": "Shipping Policy",
           "filename": "shipping_policy.md",
@@ -614,7 +614,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4243.1,
+      "latency_ms": 7952.0,
       "error": null
     },
     {
@@ -623,14 +623,14 @@
       "expected_doc_id": "revenue_recognition",
       "answerable": true,
       "answered": true,
-      "answer": "Revenues are booked at the moment an order ships, excluding sales tax. [doc-2fd82192#c0]",
+      "answer": "Revenues are booked at the moment an order ships, excluding sales tax. [doc-0647a3ce#c0]",
       "source_filenames": [
         "revenue_recognition.md"
       ],
       "sources": [
         {
-          "id": "doc-2fd82192#c0",
-          "doc_id": "doc-2fd82192",
+          "id": "doc-0647a3ce#c0",
+          "doc_id": "doc-0647a3ce",
           "chunk_index": 0,
           "title": "Revenue Recognition",
           "filename": "revenue_recognition.md",
@@ -644,7 +644,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4339.1,
+      "latency_ms": 7186.6,
       "error": null
     },
     {
@@ -653,14 +653,14 @@
       "expected_doc_id": "loyalty",
       "answerable": true,
       "answered": true,
-      "answer": "You need 100 reward points for a $5 discount. [doc-e46a68a7#c0]",
+      "answer": "You need 100 reward points for a $5 discount. [doc-3f3b45cd#c0]",
       "source_filenames": [
         "loyalty.md"
       ],
       "sources": [
         {
-          "id": "doc-e46a68a7#c0",
-          "doc_id": "doc-e46a68a7",
+          "id": "doc-3f3b45cd#c0",
+          "doc_id": "doc-3f3b45cd",
           "chunk_index": 0,
           "title": "Loyalty",
           "filename": "loyalty.md",
@@ -674,7 +674,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4312.7,
+      "latency_ms": 10172.2,
       "error": null
     },
     {
@@ -683,14 +683,14 @@
       "expected_doc_id": "warehouse_safety",
       "answerable": true,
       "answered": true,
-      "answer": "High-visibility vests and safety shoes are required near forklifts in loading zones. [doc-9d0700f8#c0]",
+      "answer": "High-visibility vests and safety shoes are required near forklifts in loading zones. [doc-ebc6ade9#c0]",
       "source_filenames": [
         "warehouse_safety.md"
       ],
       "sources": [
         {
-          "id": "doc-9d0700f8#c0",
-          "doc_id": "doc-9d0700f8",
+          "id": "doc-ebc6ade9#c0",
+          "doc_id": "doc-ebc6ade9",
           "chunk_index": 0,
           "title": "Warehouse Safety",
           "filename": "warehouse_safety.md",
@@ -704,7 +704,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4419.9,
+      "latency_ms": 9913.5,
       "error": null
     },
     {
@@ -713,14 +713,14 @@
       "expected_doc_id": "invoice_terms",
       "answerable": true,
       "answered": true,
-      "answer": "A late fee of 1.5% per month applies to overdue invoices. [doc-a47ee75d#c0]",
+      "answer": "A late fee of 1.5% per month applies to overdue invoices. [doc-48b38eeb#c0]",
       "source_filenames": [
         "invoice_terms.md"
       ],
       "sources": [
         {
-          "id": "doc-a47ee75d#c0",
-          "doc_id": "doc-a47ee75d",
+          "id": "doc-48b38eeb#c0",
+          "doc_id": "doc-48b38eeb",
           "chunk_index": 0,
           "title": "Invoice Terms",
           "filename": "invoice_terms.md",
@@ -734,7 +734,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4334.4,
+      "latency_ms": 10512.4,
       "error": null
     },
     {
@@ -743,14 +743,14 @@
       "expected_doc_id": "enterprise_support",
       "answerable": true,
       "answered": true,
-      "answer": "Top-tier business customers receive 24/7 phone support, a response within one hour for severity-one outages, and a named account manager. [doc-bcb3303d#c0]",
+      "answer": "Top-tier business customers receive 24/7 phone support, a response within one hour for severity-one outages, and a named account manager. [doc-fd2bf568#c0]",
       "source_filenames": [
         "enterprise_support.md"
       ],
       "sources": [
         {
-          "id": "doc-bcb3303d#c0",
-          "doc_id": "doc-bcb3303d",
+          "id": "doc-fd2bf568#c0",
+          "doc_id": "doc-fd2bf568",
           "chunk_index": 0,
           "title": "Enterprise Support",
           "filename": "enterprise_support.md",
@@ -764,7 +764,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 5503.4,
+      "latency_ms": 10662.4,
       "error": null
     },
     {
@@ -773,14 +773,14 @@
       "expected_doc_id": "data_retention",
       "answerable": true,
       "answered": true,
-      "answer": "The data in the support system is kept for 18 months, then deleted. [doc-e93036f7#c0]",
+      "answer": "The data in the support system is kept for 18 months, then deleted. [doc-ff2dfede#c0]",
       "source_filenames": [
         "data_retention.md"
       ],
       "sources": [
         {
-          "id": "doc-e93036f7#c0",
-          "doc_id": "doc-e93036f7",
+          "id": "doc-ff2dfede#c0",
+          "doc_id": "doc-ff2dfede",
           "chunk_index": 0,
           "title": "Data Retention",
           "filename": "data_retention.md",
@@ -794,7 +794,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4448.5,
+      "latency_ms": 7378.5,
       "error": null
     },
     {
@@ -803,14 +803,14 @@
       "expected_doc_id": "quarter_definitions",
       "answerable": true,
       "answered": true,
-      "answer": "The first quarter (Q1) includes the months of January, February, and March. [doc-25d3e286#c0]",
+      "answer": "The first quarter (Q1) includes the months of January, February, and March. [doc-42105976#c0]",
       "source_filenames": [
         "quarter_definitions.md"
       ],
       "sources": [
         {
-          "id": "doc-25d3e286#c0",
-          "doc_id": "doc-25d3e286",
+          "id": "doc-42105976#c0",
+          "doc_id": "doc-42105976",
           "chunk_index": 0,
           "title": "Quarter Definitions",
           "filename": "quarter_definitions.md",
@@ -824,7 +824,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4429.7,
+      "latency_ms": 8726.6,
       "error": null
     },
     {
@@ -833,14 +833,14 @@
       "expected_doc_id": "customer_segments",
       "answerable": true,
       "answered": true,
-      "answer": "A business must have 50 or more employees to be considered an Enterprise. [doc-edc13fac#c0]",
+      "answer": "A business must have 50 or more employees to be considered an Enterprise. [doc-0aaaa260#c0]",
       "source_filenames": [
         "customer_segments.md"
       ],
       "sources": [
         {
-          "id": "doc-edc13fac#c0",
-          "doc_id": "doc-edc13fac",
+          "id": "doc-0aaaa260#c0",
+          "doc_id": "doc-0aaaa260",
           "chunk_index": 0,
           "title": "Customer Segments",
           "filename": "customer_segments.md",
@@ -854,7 +854,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 3848.8,
+      "latency_ms": 10525.8,
       "error": null
     },
     {
@@ -863,14 +863,14 @@
       "expected_doc_id": "promotions",
       "answerable": true,
       "answered": true,
-      "answer": "A discount coupon cannot stack with clearance items. [doc-87425ce0#c0]",
+      "answer": "A discount coupon cannot stack with clearance items. [doc-cc9b7192#c0]",
       "source_filenames": [
         "promotions.md"
       ],
       "sources": [
         {
-          "id": "doc-87425ce0#c0",
-          "doc_id": "doc-87425ce0",
+          "id": "doc-cc9b7192#c0",
+          "doc_id": "doc-cc9b7192",
           "chunk_index": 0,
           "title": "Promotions",
           "filename": "promotions.md",
@@ -884,7 +884,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 4049.0,
+      "latency_ms": 9325.4,
       "error": null
     },
     {
@@ -893,14 +893,14 @@
       "expected_doc_id": "sample_data_limitations",
       "answerable": true,
       "answered": true,
-      "answer": "The sample sales values are not suitable for real accounting because the dataset is synthetic and deterministic, intended only for demos and tests, not for real accounting or investment decisions. [doc-cecb0127#c0]",
+      "answer": "The sample sales values are not suitable for real accounting because the dataset is synthetic and deterministic, intended only for demos and tests, not for real accounting or investment decisions. [doc-13138376#c0]",
       "source_filenames": [
         "sample_data_limitations.md"
       ],
       "sources": [
         {
-          "id": "doc-cecb0127#c0",
-          "doc_id": "doc-cecb0127",
+          "id": "doc-13138376#c0",
+          "doc_id": "doc-13138376",
           "chunk_index": 0,
           "title": "Sample Data Limitations",
           "filename": "sample_data_limitations.md",
@@ -914,7 +914,7 @@
       "expected_cited": true,
       "refusal": false,
       "attempts": 1,
-      "latency_ms": 5250.4,
+      "latency_ms": 11053.5,
       "error": null
     },
     {
@@ -923,14 +923,14 @@
       "expected_doc_id": null,
       "answerable": false,
       "answered": false,
-      "answer": "The document excerpts do not contain the CEO's home address.",
+      "answer": "The CEO's home address is not provided in the given excerpts.",
       "source_filenames": [],
       "sources": [],
       "invalid_citations": [],
       "expected_cited": false,
       "refusal": true,
       "attempts": 1,
-      "latency_ms": 4343.4,
+      "latency_ms": 7445.8,
       "error": null
     },
     {
@@ -946,7 +946,7 @@
       "expected_cited": false,
       "refusal": true,
       "attempts": 1,
-      "latency_ms": 4635.5,
+      "latency_ms": 31455.5,
       "error": null
     },
     {
@@ -962,7 +962,7 @@
       "expected_cited": false,
       "refusal": true,
       "attempts": 1,
-      "latency_ms": 2137.5,
+      "latency_ms": 3732.4,
       "error": null
     },
     {
@@ -978,7 +978,7 @@
       "expected_cited": false,
       "refusal": true,
       "attempts": 1,
-      "latency_ms": 2065.5,
+      "latency_ms": 3942.1,
       "error": null
     }
   ]
