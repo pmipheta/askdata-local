@@ -66,7 +66,7 @@ The browser talks to FastAPI on port 8010. Uploaded data files (CSV, TSV, JSON, 
 
 ## Quick start
 
-Prerequisites: Python 3.11+ and a running OpenAI-compatible LLM gateway. This project was developed with the local [LLM Inference Gateway](../llm-inference-gateway) on port 8000 backing Qwen2.5-14B on an AMD Radeon.
+Prerequisites: Python 3.11+ and a running OpenAI-compatible LLM gateway. This project was developed with the local [LLM Inference Gateway](https://github.com/pmipheta/llm-inference-gateway) on port 8000 backing Qwen2.5-14B on an AMD Radeon.
 
 ~~~powershell
 cd C:\Users\computer\Documents\deepseek-harness\default-workspace\askdata-local
