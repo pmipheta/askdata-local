@@ -1,6 +1,8 @@
 # AskData Local
 
-**A private AI data analyst for CSV files.** Upload a spreadsheet, ask a question in plain English, and get the exact SQL that was run, a result table, a chart, an explanation and follow-up answers.
+[![CI](https://github.com/pmipheta/askdata-local/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pmipheta/askdata-local/actions/workflows/ci.yml)
+
+**A private AI data analyst for CSV and other tabular files** (CSV, TSV, JSON, JSONL, XLSX). Upload a spreadsheet, ask a question in plain English, and get the exact SQL that was run, a result table, a chart, an explanation and follow-up answers.
 
 Built with FastAPI, SQLite, sqlglot and a local Qwen2.5 model through the sibling LLM Inference Gateway. The browser UI is a colourful, zero-build single page with inline charts and no data leaving your machine when the gateway is local.
 
@@ -9,7 +11,7 @@ Built with FastAPI, SQLite, sqlglot and a local Qwen2.5 model through the siblin
 AskData now routes questions through **Grounded Auto** and adds two new tools beside safe SQL.
 
 - **Grounded Auto router:** local TF-IDF + logistic regression chooses sql/docs/code/clarify; held-out 92.19% accuracy, macro-F1 0.9201, zero docs/code -> SQL high-risk misroutes; abstains on low confidence or unavailable tools.
-- **Hybrid RAG:** upload .md/.txt docs via the sidebar or /api/datasets/{id}/documents. BM25 + local BAAI/bge-small-en-v1.5 embeddings + reciprocal rank fusion. Retrieval recall@5 100% vs 93.3% BM25; live citations 30/30 with mandatory verbatim evidence quotes, invalid citations 0, unanswerable refusal 4/4. Citation audit and honest refusals included.
+- **Hybrid RAG:** upload .md/.txt/.pdf docs via the sidebar or /api/datasets/{id}/documents (PDFs need selectable text; image-only scans need OCR). BM25 + local BAAI/bge-small-en-v1.5 embeddings + reciprocal rank fusion. Retrieval recall@5 100% vs 93.3% BM25; live citations 30/30 with mandatory verbatim evidence quotes, invalid citations 0, unanswerable refusal 4/4. Citation audit and honest refusals included.
 - **Docker Code Execution Sandbox:** model-written pandas/numpy analyses run only in an isolated container (no network, read-only rootfs, read-only CSV mount, 512MB/1CPU/64pids/10s limits, output cap). Unavailable Docker => code route abstains to clarify; no raw exec fallback. Build image: docker build -t askdata-sandbox:py312 docker/sandbox.
 - **3B distillation experiment:** 4 synthetic domains, 96 verified 14B teacher traces, Qwen2.5-3B-Instruct LoRA (r=16, 2 epochs, train loss 0.2530). On 16 held-out template questions: base 3B 13/16 (81.25%) -> LoRA 3B 16/16 (100%) with 16/16 format valid and guard pass; 14B reference 15/16. Evaluation-only caveat: tiny synthetic held-out set, slower than base, no traffic routed to the student this cycle.
 - **Reports:** reports/router_metrics.json, reports/retrieval_metrics.json, reports/rag_answer_metrics.json, reports/distill_metrics.json, reports/distill_trace_report.json.
@@ -49,7 +51,7 @@ The script starts the 14B Gateway if needed, starts AskData on port 8010, builds
 
 Editable diagram source: [docs/diagrams/architecture.html](docs/diagrams/architecture.html)
 
-The browser talks to FastAPI on port 8010. CSV uploads become a local SQLite database plus schema metadata. For each question, AskService sends a compact schema prompt to the local LLM gateway, validates the returned SQL through SQL Guard, executes it read-only, then asks the model to explain only the returned rows.
+The browser talks to FastAPI on port 8010. Uploaded data files (CSV, TSV, JSON, JSONL, XLSX) become a local SQLite database plus schema metadata. For each question, AskService sends a compact schema prompt to the local LLM gateway, validates the returned SQL through SQL Guard, executes it read-only, then asks the model to explain only the returned rows.
 
 ## What you can do
 
@@ -116,11 +118,15 @@ The installed console script is <code>askdata</code> inside the virtual environm
 |---|---|---|
 | GET | / | Browser UI |
 | GET | /health | Service status and configured model |
+| GET | /api/sandbox/health | Docker code-execution sandbox availability |
 | GET | /api/demo | Sample dataset metadata and suggested questions |
-| POST | /api/datasets | Upload multipart CSV as <code>file</code> |
+| POST | /api/chat | General chat without a dataset |
+| POST | /api/datasets | Upload a multipart data file (CSV, TSV, JSON, JSONL, XLSX) as <code>file</code> |
 | POST | /api/datasets/sample | Load the deterministic retail sales example |
 | GET | /api/datasets/{id} | Dataset metadata, preview and suggestions |
-| POST | /api/datasets/{id}/ask | Ask a question; returns answer, SQL, table, chart, assumptions |
+| POST | /api/datasets/{id}/documents | Upload a <code>.md</code>, <code>.txt</code> or <code>.pdf</code> document for hybrid RAG |
+| GET | /api/datasets/{id}/documents | List the dataset's RAG documents |
+| POST | /api/datasets/{id}/ask | Ask a question; returns answer, SQL, table, chart, assumptions, route and sources |
 | POST | /api/conversations/clear | Forget bounded conversation history by conversation_id |
 
 Ask request example:
@@ -133,7 +139,7 @@ Interactive OpenAPI docs are at <http://127.0.0.1:8010/docs>.
 
 ## How a question becomes an answer
 
-1. **Upload** — pandas reads the CSV, column names are normalised, types are inferred, and the data is written to a local SQLite table named <code>data</code>.
+1. **Upload** — pandas reads the uploaded file (CSV, TSV, JSON, JSONL or XLSX), column names are normalised, types are inferred, and the data is written to a local SQLite table named <code>data</code>.
 2. **Schema context** — metadata includes columns, types, ranges, missing/distinct counts, a few example values and four sample rows.
 3. **Plan** — AskService sends a system prompt and schema to the gateway and requests ONLY JSON: <code>sql</code>, <code>chart</code>, <code>assumptions</code>.
 4. **Validate and execute** — sqlglot ensures a single read-only SELECT/UNION and denies dangerous nodes/functions. SQLite read-only mode + authorizer + timeout + row cap protect execution.
@@ -172,7 +178,7 @@ GitHub Actions runs Python 3.13, installs the project, runs Ruff and pytest.
 
 ## Limitations and future work
 
-- One uploaded CSV per dataset; no Excel, Parquet or external database connectors yet.
+- One uploaded dataset file per dataset; no Parquet or external database connectors yet.
 - SQLite is excellent for small/medium local data but not a warehouse.
 - The model can still write a semantically wrong query; it is verified for safety, not correctness. The benchmark is small and uses a deterministic synthetic dataset.
 - The bundled chart renderer supports simple bar, line and scatter charts only.
@@ -180,7 +186,7 @@ GitHub Actions runs Python 3.13, installs the project, runs Ruff and pytest.
 - No user accounts, quotas or multi-tenant isolation; this is a local-first portfolio app.
 - A production version would need authentication, HTTPS, persistent conversations, per-user stores, a stronger query governor and a reviewed deployment.
 
-Potential next steps: DuckDB/Parquet support, read-only external database connectors, export to CSV, richer chart specs, saved dashboards and an evaluation set on public text-to-SQL data.
+Potential next steps: DuckDB/Parquet support, read-only external database connectors, richer chart specs, saved dashboards and an evaluation set on public text-to-SQL data.
 
 ## Repository layout
 
